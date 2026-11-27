@@ -1,0 +1,43 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio &#x2794; MIDI View</h1>
+  <p>The audio to MIDI converter listens to audio inputs and plays the notes it hears as MIDI notes, so a guitar, bass, voice or any other instrument can play zynthian's synths. It sends note on / note off with a velocity that follows how loud each note is played, and optionally pitch bend, on MIDI channel 1.</p>
+  <p>It is a MIDI input device, like a USB keyboard: route it to chains in each chain's <b>MIDI Input</b> view. It is disabled by default and uses no CPU while disabled.</p>
+
+  <h2>Enabling and options</h2>
+  <p>In the <b>MIDI Input Devices</b> view (admin menu), <b>Audio &#x2794; MIDI</b> is listed with the internal devices:</p>
+  <ul>
+   <li><b>Select</b> to enable or disable the converter. This is remembered after a restart.</li>
+   <li><b>Bold select</b> to open this view.</li>
+   <li><b>Menu</b> (while enabled) for the port options: <b>Select audio inputs</b> (the inputs are mixed, input 1 by default), input mode, sequencer capture, rename, etc.</li>
+  </ul>
+
+  <h2>Detection page</h2>
+  <p><b>Rotate knob 1</b> to adjust the <b>onset threshold</b> (-80 to 0 dB). A note starts when its level rises above it. Set it above the level of the background noise of the input (hum, hiss, amplifier noise) but below the level of the softest notes you play.</p>
+  <p><b>Rotate knob 2</b> to adjust the <b>release threshold</b> (-90 to 0 dB). A note stops when its level falls below it. Keep it a few dB below the onset threshold: the gap stops notes flickering on and off while they fade. It is limited to the onset threshold.</p>
+  <p><b>Rotate knob 3</b> to select the <b>mode</b>:</p>
+  <ul>
+   <li><b>mono</b>: one note at a time (melody, bass, voice, solo lines). Fast and accurate, from B0 to G6 (30 to 1600 Hz). A note changing without a new attack (legato, slide) plays the new note; plucking the same note again re-triggers it.</li>
+   <li><b>poly</b>: up to 6 notes at a time (chords), from C2 to C7. Polyphonic detection needs a longer analysis, so notes start later (about 0.1 to 0.2 s).</li>
+  </ul>
+  <p><b>Rotate knob 4</b> to adjust the <b>noise filter</b> (0 to 100). Higher values reject more false notes (noise, string squeaks, harmonics taken for notes) but notes start a little later. Lower it for a faster response with a clean signal.</p>
+
+  <h2>Pitch bend page</h2>
+  <p><b>Rotate knob 1</b> to enable <b>pitch bend</b> (monophonic mode only). While a note is held, its pitch is followed with pitch bend messages, so string bends, vibrato and slides sound as played instead of jumping from note to note. A sudden change of pitch, like a hammer-on or another fret, still plays a new note. A bend wider than the bend range continues on a new note. Each note starts unbent.</p>
+  <p><b>Rotate knob 2</b> to set the <b>bend range</b> (1 to 24 semitones, default 2). It must match the pitch bend range of the synth that plays the notes, otherwise bends sound too wide or too narrow.</p>
+
+  <div class="note-block">Note: Pitch bend applies to the whole MIDI channel, so it is not sent in polyphonic mode.</div>
+
+  <h2>Tips</h2>
+  <ul>
+   <li>Play cleanly: muted strings, sympathetic resonance and effects (distortion, reverb, chorus) produce extra notes. Feed the converter with the dry signal.</li>
+   <li>If notes are missed, lower the onset threshold or raise the input gain. If notes are triggered without playing, raise the onset threshold or the noise filter.</li>
+   <li>In polyphonic mode a note doubled an octave higher and no louder than the lower one may not be detected (it looks like the harmonics of the lower note).</li>
+  </ul>
+
+ </body>
+</html>
