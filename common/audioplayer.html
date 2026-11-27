@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio Player</h1>
+  <p>The audio player plays audio files (wav, flac, mp3, ogg, ...) and shows the waveform of the loaded file. There is a <b>global audio player</b>, opened from the <b>Play &amp; Record</b> menu or with the audio player CUIA, which plays the audio recordings and feeds the main chain. You can also add <b>audio player processors</b> to your chains: they work in the same way.</p>
+
+  <h2>Loading a file</h2>
+  <p>Audio files are presented as presets and the folders as banks:</p>
+  <ul>
+   <li>Open the file list with the bank &amp; preset action, as for any processor (see the <a href="preset.html">preset view</a>). The banks are <b>User Audio</b> (your recordings and uploaded files), <b>User Samples</b>, <b>System Audio</b> and <b>System Samples</b>.</li>
+   <li>Select a file to load it. Its waveform is shown in the player.</li>
+   <li>Bold press a multi-channel file (4 channels or more) for the <b>Deconvolve</b> option, which generates an impulse response (IR) from the recording.</li>
+  </ul>
+  <p>You can upload audio files to the zynthian using the webconf.</p>
+
+  <h2>Controls</h2>
+  <p>The player parameters are grouped in pages. Use the <b>UP / DOWN buttons</b> to select a page and <b>rotate the knobs</b> to adjust the parameters:</p>
+  <ul>
+   <li><b>main</b>:
+    <ul>
+     <li><b>record</b>: Start/stop recording the audio recorder.</li>
+     <li><b>transport</b>: Play or stop the file.</li>
+     <li><b>position</b>: Playback position.</li>
+     <li><b>loop</b>: <i>one-shot</i> plays the file once; <i>looping</i> repeats it (between the crop markers).</li>
+    </ul>
+   </li>
+   <li><b>edit</b>:
+    <ul>
+     <li><b>crop start</b> / <b>crop end</b>: Play only a part of the file.</li>
+     <li><b>zoom</b>: Horizontal zoom of the waveform (also with the mouse wheel). The view follows the last moved marker.</li>
+     <li><b>v-zoom</b>: Vertical zoom of the waveform.</li>
+    </ul>
+   </li>
+   <li><b>speed</b>:
+    <ul>
+     <li><b>speed</b>: Playback speed (0.1 to 4), without changing the pitch.</li>
+     <li><b>semitones</b> / <b>cents</b>: Pitch shift, without changing the speed.</li>
+     <li><b>varispeed</b>: Changes speed and pitch together, like a tape. Negative values play backwards. Zero (the centre) disables it: normal playback.</li>
+    </ul>
+   </li>
+   <li><b>audio</b>:
+    <ul>
+     <li><b>left track</b> / <b>right track</b>: Choose which channel of the file feeds each output. <i>mixdown</i> mixes all the channels.</li>
+     <li><b>gain</b>: Playback level.</li>
+     <li><b>info</b>: Choose the information shown in the player: duration, position, remaining time, sample rate or CODEC.</li>
+    </ul>
+   </li>
+   <li><b>cue markers</b>:
+    <ul>
+     <li><b>cue</b>: Select a cue marker. Playback jumps to it.</li>
+     <li><b>cue pos</b>: Move the selected cue marker.</li>
+     <li><b>del/add</b>: Turn right to add a cue marker at the playback position; turn left to delete the selected marker.</li>
+     <li><b>offset</b>: Scroll the zoomed waveform.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>Cue markers are saved for each file. Parameters can be MIDI learned like in the <a href="chain_control.html">chain control view</a>. Use the transport buttons (PLAY, STOP, REC) to control the player and the audio recorder.</p>
+
+  <div class="note-block">Note: The global audio player feeds the main chain via its auxiliary mix feed, shared with the metronome. When no file is loaded only the record and gain controls are available.</div>
+ </body>
+</html>

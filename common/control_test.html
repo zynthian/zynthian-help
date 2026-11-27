@@ -1,0 +1,21 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Control Test</h1>
+  <p>The control test checks the buttons, knobs and LEDs of the zynthian control board, e.g. after assembling a kit. It runs instead of the normal UI when the control test is enabled in the configuration (ZYNTHIAN_UI_CONTROL_TEST_ENABLED) and the control board is detected.</p>
+
+  <h2>Buttons</h2>
+  <p>The screen shows the name of the button to test and its LED, if any, lights white. <b>Push the button 3 times</b> to pass to the next one. If you push a different button, "WRONG BUTTON" is shown with its number. When all the buttons have been tested, "BUTTON TEST OK!" is shown.</p>
+
+  <h2>Knobs</h2>
+  <p><b>Rotate each knob</b>: its controller on the screen (CTRL#0 to CTRL#3) must follow the movement in both directions.</p>
+
+  <h2>LEDs</h2>
+  <p>After the button test, <b>push any button</b> to light all the LEDs in red, then green, then blue. Check that every LED shows each color. A last push exits the test tool.</p>
+
+  <div class="note-block">Note: During the test all the buttons are used by the test tool, so this page can't be opened with the help button.</div>
+ </body>
+</html>

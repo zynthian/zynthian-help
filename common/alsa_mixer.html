@@ -1,0 +1,27 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio Levels View</h1>
+  <p>The audio levels view gives access to the hardware mixer of the soundcard (ALSA mixer): input gains, output volumes, switches and other settings provided by the audio interface. The available parameters depend on the soundcard. If the headphones amplifier of the zynthian or the Raspberry Pi headphones output are enabled, their volume is shown too.</p>
+
+  <p>You can open the audio levels view:</p>
+  <ul>
+   <li>From the <b>main menu</b>, with the <b>Audio Levels</b> button, when your display layout shows it.</li>
+   <li>From the <b>Audio Input</b> view of a chain, <b>bold pressing</b> a physical input. Only the parameters of that input are shown.</li>
+   <li>From the <b>Audio Output</b> view of a chain, <b>bold pressing</b> a physical output. Only the parameters of that output are shown.</li>
+  </ul>
+
+  <p>Parameters are grouped in pages with up to 4 parameters per page, like in the <a href="chain_control.html">chain control view</a>:</p>
+  <ul>
+   <li><b>Rotate the knobs</b> to adjust the parameters shown on the page.</li>
+   <li>Use the <b>UP / DOWN buttons</b> to select a page.</li>
+   <li><b>Short press a knob</b> to MIDI learn its parameter and <b>bold press</b> it for the parameter options. See the <a href="chain_control.html">chain control view</a> for details.</li>
+   <li><b>Short press BACK</b> to exit.</li>
+  </ul>
+
+  <p>Some soundcards provide <b>Stereo</b> switches: when a pair of channels is set to stereo, adjusting the level of one channel of the pair also adjusts the other one.</p>
+ </body>
+</html>
