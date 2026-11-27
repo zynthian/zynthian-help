@@ -6,36 +6,43 @@
  <body class="help_ui">
   <h1>Audio &#x2794; MIDI View</h1>
   <p>The audio to MIDI converter listens to audio inputs and plays the notes it hears as MIDI notes, so a guitar, bass, voice or any other instrument can play zynthian's synths. It sends note on / note off with a velocity that follows how loud each note is played, and optionally pitch bend, on MIDI channel 1.</p>
-  <p>It is a MIDI input device, like a USB keyboard: route it to chains in each chain's <b>MIDI Input</b> view. It is disabled by default and uses no CPU while disabled.</p>
-
-  <h2>Enabling and options</h2>
-  <p>In the <b>MIDI Input Devices</b> view (admin menu), <b>Audio &#x2794; MIDI</b> is listed with the internal devices:</p>
+  <p>It has 2 channels, each with an audio input and a MIDI output, <b>Audio &#x2794; MIDI 1</b> and <b>Audio &#x2794; MIDI 2</b>. Each output has its own mode, e.g. output 1 with pitch bend for a lead synth and output 2 without pitch bend for an electric piano. The outputs are MIDI input devices, like a USB keyboard.</p>
   <ul>
-   <li><b>Select</b> to enable or disable the converter. This is remembered after a restart.</li>
-   <li><b>Bold select</b> to open this view.</li>
-   <li><b>Menu</b> (while enabled) for the port options: <b>Select audio inputs</b> (the inputs are mixed, input 1 by default), input mode, sequencer capture, rename, etc.</li>
+   <li><b>One channel with an audio input</b> (e.g. a guitar on channel 1, channel 2 shows <b>same as 1</b>): it feeds both outputs, so each chain can choose how it is played by connecting to output 1 or output 2.</li>
+   <li><b>Both channels with an audio input</b> (e.g. a guitar and a bass): they are 2 independent channels, channel 1's input feeds output 1 and channel 2's input feeds output 2.</li>
   </ul>
+  <div class="note-block">Note: Nothing is connected by default (until you connect an output to a chain, see below) and there is nothing to enable: the converter works as soon as an audio input and a MIDI output are connected, and only analyses what is connected. An output uses CPU only while it is connected to a chain and fed by an audio input. 2 monophonic outputs fed by the same input cost the same as one.</div>
 
-  <h2>Detection page</h2>
-  <p><b>Rotate knob 1</b> to adjust the <b>onset threshold</b> (-80 to 0 dB). A note starts when its level rises above it. Set it above the level of the background noise of the input (hum, hiss, amplifier noise) but below the level of the softest notes you play.</p>
-  <p><b>Rotate knob 2</b> to adjust the <b>release threshold</b> (-90 to 0 dB). A note stops when its level falls below it. Keep it a few dB below the onset threshold: the gap stops notes flickering on and off while they fade. It is limited to the onset threshold.</p>
-  <p><b>Rotate knob 3</b> to select the <b>mode</b>:</p>
+  <h2>Connecting</h2>
+  <ol>
+   <li>In each chain's <b>MIDI Input</b> view, select <b>Audio &#x2794; MIDI 1</b> or <b>Audio &#x2794; MIDI 2</b> to connect the chain to that output. If no audio input is selected on either channel yet, audio input 1 is selected for channel 1, so it works straight away. Don't connect a chain to both outputs while they share an input: it would play each note twice.</li>
+   <li>To choose a channel's audio input, open this view for the channel and set its <b>audio input</b> on the <b>MIDI Output</b> page (see below).</li>
+  </ol>
+  <p>In the <b>MIDI Input Devices</b> view (admin menu), <b>Audio &#x2794; MIDI 1</b> and <b>Audio &#x2794; MIDI 2</b> are listed with the internal devices. <b>Bold select</b> one, or <b>select</b> it and choose <b>Audio &#x2794; MIDI controls</b>, to open this view for its channel, titled <b>Audio &#x2794; MIDI 1</b> or <b>2</b>: the <b>Audio detector (common)</b> page and the channel's <b>MIDI Output</b> page. The other options of each output (input mode, sequencer capture, rename, etc.) are as for any MIDI input device.</p>
+
+  <h2>Audio detector (common) page</h2>
+  <p>These settings apply to both channels.</p>
+  <p><b>Rotate knob 1</b> to adjust the <b>onset threshold</b> (-80 to 0 dB, default -60 dB). A note starts when its level rises above it. Set it above the level of the background noise of the input (hum, hiss, amplifier noise) but below the level of the softest notes you play.</p>
+  <p><b>Rotate knob 2</b> to adjust the <b>release threshold</b> (-90 to 0 dB, default -66 dB). A note stops when its level falls below it. It is limited to the onset threshold. Keeping it a few dB below the onset threshold stops notes flickering on and off while they fade.</p>
+  <p><b>Rotate knob 3</b> to adjust the <b>noise filter</b> (0 to 100, default 15). Higher values reject more false notes (noise, string squeaks, harmonics taken for notes) but notes start a little later. Lower it for a faster response with a clean signal.</p>
+
+  <h2>MIDI Output page</h2>
+  <p><b>Rotate knob 1</b> to select the channel's <b>audio input</b>: one of zynthian's audio inputs, or no input (default). A channel without an input shows <b>same as 1</b> or <b>same as 2</b> when the other channel has an input: that input feeds both outputs. It shows <b>none</b> when neither channel has an input.</p>
+  <p><b>Rotate knob 2</b> to select the output's <b>mode</b>:</p>
   <ul>
    <li><b>mono</b>: one note at a time (melody, bass, voice, solo lines). Fast and accurate, from B0 to G6 (30 to 1600 Hz). A note changing without a new attack (legato, slide) plays the new note; plucking the same note again re-triggers it.</li>
-   <li><b>poly</b>: up to 6 notes at a time (chords), from C2 to C7. Polyphonic detection needs a longer analysis, so notes start later (about 0.1 to 0.2 s).</li>
+   <li><b>poly</b>: up to 6 notes at a time (chords), from C2 to C7. Polyphonic detection needs a longer analysis, so notes start later (about 0.1 to 0.2 s), and it uses more CPU.</li>
   </ul>
-  <p><b>Rotate knob 4</b> to adjust the <b>noise filter</b> (0 to 100). Higher values reject more false notes (noise, string squeaks, harmonics taken for notes) but notes start a little later. Lower it for a faster response with a clean signal.</p>
+  <p><b>Rotate knob 3</b> to enable <b>pitch bend</b> (monophonic mode only). While a note is held, its pitch is followed with pitch bend messages, so string bends, vibrato and slides sound as played instead of jumping from note to note. A sudden change of pitch, like a hammer-on or another fret, still plays a new note. A bend wider than the bend range continues on a new note. Each note starts unbent. It is on for output 1 and off for output 2 by default.</p>
+  <p><b>Rotate knob 4</b> to set the <b>bend range</b> (1 to 24 semitones, default 2). It must match the pitch bend range of the synth that plays the notes, otherwise bends sound too wide or too narrow.</p>
 
-  <h2>Pitch bend page</h2>
-  <p><b>Rotate knob 1</b> to enable <b>pitch bend</b> (monophonic mode only). While a note is held, its pitch is followed with pitch bend messages, so string bends, vibrato and slides sound as played instead of jumping from note to note. A sudden change of pitch, like a hammer-on or another fret, still plays a new note. A bend wider than the bend range continues on a new note. Each note starts unbent.</p>
-  <p><b>Rotate knob 2</b> to set the <b>bend range</b> (1 to 24 semitones, default 2). It must match the pitch bend range of the synth that plays the notes, otherwise bends sound too wide or too narrow.</p>
-
-  <div class="note-block">Note: Pitch bend applies to the whole MIDI channel, so it is not sent in polyphonic mode.</div>
+  <div class="note-block">Note: Pitch bend applies to the whole MIDI channel, so it is not sent in polyphonic mode. If both outputs are polyphonic, they send the same notes.</div>
 
   <h2>Tips</h2>
   <ul>
    <li>Play cleanly: muted strings, sympathetic resonance and effects (distortion, reverb, chorus) produce extra notes. Feed the converter with the dry signal.</li>
    <li>If notes are missed, lower the onset threshold or raise the input gain. If notes are triggered without playing, raise the onset threshold or the noise filter.</li>
+   <li>Using a monophonic and a polyphonic output at the same time costs the CPU of both detections. Two monophonic outputs cost the same as one.</li>
    <li>In polyphonic mode a note doubled an octave higher and no louder than the lower one may not be detected (it looks like the harmonics of the lower note).</li>
   </ul>
 
