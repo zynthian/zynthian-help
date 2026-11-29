@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Relative Mode Learning</h1>
+  <p>Knobs and faders on MIDI controllers usually send <b>absolute</b> values: the CC value (0 to 127) is the position of the control. Endless encoders often send <b>relative</b> values instead: each message tells how much the encoder turned, and in which direction. There are several relative formats, so zynthian learns which one your encoder uses from its movements.</p>
+
+  <h2>When it happens</h2>
+  <ul>
+   <li>Automatically, the first time you move the MIDI control after learning a parameter (<b>Chain learn</b> or <b>Global learn</b>).</li>
+   <li>When you choose <b>Learn Relative Mode</b> in the CC mode selection (<b>Absolute / Relative Mode</b> in the control options).</li>
+  </ul>
+  <p>While learning, the control options show <b>Relative Mode learning...</b> and the parameter doesn't change: the received values are only used to detect the mode.</p>
+
+  <h2>How to learn</h2>
+  <p><b>Turn the encoder steadily in one direction</b>, a few clicks at least, without pausing. The mode is detected after 8 consistent steps. A pause longer than 0.2 seconds between messages restarts the count, so keep turning until the parameter starts following the encoder.</p>
+  <p>The detected mode is shown in the control options and saved with the snapshot.</p>
+
+  <h2>Detected modes</h2>
+  <ul>
+   <li><b>Relative Mode 1</b>: 55-63 when turned down, 65-73 when turned up (64 means no change).</li>
+   <li><b>Relative Mode 2</b>: 118-127 when turned down, 1-9 when turned up (0 means no change).</li>
+   <li><b>Relative Mode 3</b>: 7-15 when turned down, 17-24 when turned up (16 means no change).</li>
+   <li><b>Absolute Mode</b>: any value outside those ranges switches to absolute mode at once, so moving a normal knob or fader is detected as absolute.</li>
+  </ul>
+  <p>Relative modes 1 to 3 speed up the change when the encoder turns faster. <b>Relative Mode 4</b> (values below 64 down, 64 and above up, without speed-up) and <b>Absolute Reverse</b> are never detected: select them in the CC mode selection.</p>
+
+  <div class="note-block">Note: Toggle (on/off) parameters always use absolute mode. If the wrong mode is detected, choose the mode in the CC mode selection, or choose <b>Learn Relative Mode</b> and turn the encoder again.</div>
+ </body>
+</html>

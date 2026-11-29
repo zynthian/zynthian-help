@@ -24,14 +24,14 @@
 
   <h2>MIDI learn</h2>
   <ul>
-   <li><b>Automate</b>: When checked, the step sequencer can record and play automation of the parameter. It uses a free MIDI CC on the MIDI channel of the chain.</li>
+   <li><b>Automate</b>: When checked, the step sequencer can record and play automation of the parameter.</li>
    <li><b>Momentary => Latch</b> (toggle parameters only): When checked, each press of a momentary button on your MIDI controller toggles the parameter. Otherwise, the parameter is on while the button is pressed.</li>
    <li><b>Debounce</b> (toggle parameters only): Ignore fast repeated changes (bounces) sent by some buttons: only the last value within 20ms is applied.</li>
-   <li><b>Absolute / Relative Mode</b> (learned numeric parameters only): Shows how the MIDI CC values are interpreted. Select it to change the mode: absolute (knobs & faders), absolute reverse, one of the relative modes used by endless encoders, or learn the relative mode from the movements of the encoder.</li>
-   <li><b>CC Value Range</b> (learned numeric parameters only): Set how the MIDI CC values (0 to 127) are mapped to the parameter values. See the <b>CC Value Range</b> view.</li>
+   <li><b>Absolute / Relative Mode</b> (learned numeric parameters only): Shows how the MIDI CC values are interpreted. Select it to change the mode: absolute (knobs & faders), absolute reverse, one of the relative modes used by endless encoders, or <a href="midi_cc_relative_learn.html">learn the relative mode</a> from the movements of the encoder.</li>
+   <li><b>CC Value Range</b> (learned numeric parameters only): Set how the MIDI CC values (0 to 127) are mapped to the parameter values. See the <a href="midi_cc_range.html">CC Value Range view</a>.</li>
    <li><b>Chain learn...</b>: Learn a MIDI CC for the parameter, bound to the chain: it only reacts while the chain is selected. Move a knob or fader on your MIDI controller to complete the learning.</li>
    <li><b>Global learn...</b>: Learn a MIDI CC for the parameter, bound globally: it reacts whatever chain is selected.</li>
-   <li><b>Learned MIDI Inputs</b>: Select the MIDI input devices that the learned CC is accepted from.</li>
+   <li><b>Learned MIDI Inputs</b>: Select the MIDI input devices that the bound CC reacts to.</li>
    <li><b>Unlearn [CHx, CCy]</b>: Remove the MIDI CC binding of the parameter.</li>
    <li><b>Unlearn all controls</b>: Remove the MIDI CC bindings of all the parameters of the processor, after confirmation.</li>
   </ul>
