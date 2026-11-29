@@ -1,0 +1,39 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Control Options</h1>
+  <p>The control options menu configures a parameter of a processor: how it is shown and how it is controlled by MIDI. Open it with a <b>bold press</b> on the knob of the parameter in a control view.</p>
+  <p><b>Rotate the select knob</b> to highlight an option: its description is shown next to the list. <b>Short press SELECT</b> to choose it and <b>BACK</b> to close the menu. The options shown depend on the parameter type.</p>
+
+  <h2>General</h2>
+  <ul>
+   <li><b>Chain Controller</b>: When checked, the parameter is added to the chain controller pages, at the beginning of the control pages of the chain. It acts as a list of favourite parameters of the chain.</li>
+   <li><b>Clear</b> (file & directory parameters only): Clear the selected path.</li>
+  </ul>
+
+  <h2>X-Y touchpad</h2>
+  <p>Numeric parameters can be controlled together with a touchpad, one on each axis.</p>
+  <ul>
+   <li><b>Show touchpad</b>: Show the X-Y touchpad. Only available when both axes have a parameter.</li>
+   <li><b>X-axis</b>: Check to control the parameter with the horizontal axis of the touchpad. The parameter currently assigned is shown after the arrow.</li>
+   <li><b>Y-axis</b>: Check to control the parameter with the vertical axis of the touchpad.</li>
+  </ul>
+
+  <h2>MIDI learn</h2>
+  <ul>
+   <li><b>Automate</b>: When checked, the step sequencer can record and play automation of the parameter. It uses a free MIDI CC on the MIDI channel of the chain.</li>
+   <li><b>Momentary => Latch</b> (toggle parameters only): When checked, each press of a momentary button on your MIDI controller toggles the parameter. Otherwise, the parameter is on while the button is pressed.</li>
+   <li><b>Debounce</b> (toggle parameters only): Ignore fast repeated changes (bounces) sent by some buttons: only the last value within 20ms is applied.</li>
+   <li><b>Absolute / Relative Mode</b> (learned numeric parameters only): Shows how the MIDI CC values are interpreted. Select it to change the mode: absolute (knobs & faders), absolute reverse, one of the relative modes used by endless encoders, or learn the relative mode from the movements of the encoder.</li>
+   <li><b>CC Value Range</b> (learned numeric parameters only): Set how the MIDI CC values (0 to 127) are mapped to the parameter values. See the <b>CC Value Range</b> view.</li>
+   <li><b>Chain learn...</b>: Learn a MIDI CC for the parameter, bound to the chain: it only reacts while the chain is selected. Move a knob or fader on your MIDI controller to complete the learning.</li>
+   <li><b>Global learn...</b>: Learn a MIDI CC for the parameter, bound globally: it reacts whatever chain is selected.</li>
+   <li><b>Learned MIDI Inputs</b>: Select the MIDI input devices that the learned CC is accepted from.</li>
+   <li><b>Unlearn [CHx, CCy]</b>: Remove the MIDI CC binding of the parameter.</li>
+   <li><b>Unlearn all controls</b>: Remove the MIDI CC bindings of all the parameters of the processor, after confirmation.</li>
+  </ul>
+ </body>
+</html>
