@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Apprendimento della modalità relativa</h1>
+  <p>Le manopole e i fader dei controller MIDI inviano di solito valori <b>assoluti</b>: il valore CC (da 0 a 127) indica la posizione del controllo. Gli encoder senza finecorsa inviano spesso valori <b>relativi</b>: ogni messaggio indica di quanto è stato ruotato l'encoder e in quale direzione. Esistono diversi formati relativi, quindi zynthian apprende quale utilizza il tuo encoder in base ai suoi movimenti.</p>
+
+  <h2>Quando avviene</h2>
+  <ul>
+   <li>Automaticamente, la prima volta che muovi il controllo MIDI dopo aver appreso un parametro (<b>Chain learn</b> o <b>Global learn</b>).</li>
+   <li>Quando selezioni <b>Learn Relative Mode</b> nella selezione della modalità CC (<b>Absolute / Relative Mode</b> nelle opzioni del controllo).</li>
+  </ul>
+  <p>Durante l'apprendimento, nelle opzioni del controllo viene visualizzato <b>Relative Mode learning...</b> e il parametro non cambia: i valori ricevuti vengono usati solo per rilevare la modalità.</p>
+
+  <h2>Come eseguire l'apprendimento</h2>
+  <p><b>Ruota l'encoder con regolarità in una sola direzione</b>, per almeno alcuni scatti, senza fermarti. La modalità viene rilevata dopo 8 passaggi consecutivi. Una pausa superiore a 0,2 secondi tra i messaggi azzera il conteggio, quindi continua a ruotare finché il parametro non inizia a seguire l'encoder.</p>
+  <p>La modalità rilevata viene mostrata nelle opzioni del controllo e salvata con lo snapshot.</p>
+
+  <h2>Modalità rilevate</h2>
+  <ul>
+   <li><b>Relative Mode 1</b>: da 55 a 63 quando si ruota verso il basso, da 65 a 73 quando si ruota verso l'alto (64 indica nessuna variazione).</li>
+   <li><b>Relative Mode 2</b>: da 118 a 127 quando si ruota verso il basso, da 1 a 9 quando si ruota verso l'alto (0 indica nessuna variazione).</li>
+   <li><b>Relative Mode 3</b>: da 7 a 15 quando si ruota verso il basso, da 17 a 24 quando si ruota verso l'alto (16 indica nessuna variazione).</li>
+   <li><b>Absolute Mode</b>: qualsiasi valore al di fuori di questi intervalli attiva immediatamente la modalità assoluta, quindi lo spostamento di una normale manopola o di un fader viene rilevato come assoluto.</li>
+  </ul>
+  <p>Le Relative Mode da 1 a 3 accelerano la variazione quando l'encoder viene ruotato più velocemente. <b>Relative Mode 4</b> (valori inferiori a 64 per ruotare verso il basso, 64 e superiori per ruotare verso l'alto, senza accelerazione) e <b>Absolute Reverse</b> non vengono mai rilevate: selezionale nella selezione della modalità CC.</p>
+
+  <div class="note-block">Nota: i parametri Toggle (on/off) utilizzano sempre la modalità assoluta. Se viene rilevata la modalità sbagliata, seleziona la modalità nella selezione della modalità CC oppure scegli <b>Learn Relative Mode</b> e ruota di nuovo l'encoder.</div>
+ </body>
+</html>

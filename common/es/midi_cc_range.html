@@ -1,0 +1,20 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Vista del rango de valores de CC</h1>
+  <p>La vista del rango de valores de CC permite configurar cómo se asignan los valores de un MIDI CC (de 0 a 127) a un parámetro aprendido mediante MIDI-learn. Para abrirla, acceda a las opciones del parámetro (<b>mantenga pulsado</b> su mando en una vista de control) y seleccione <b>CC Value Range</b>. Solo está disponible para parámetros numéricos.</p>
+
+  <p>El gráfico muestra el valor del parámetro (eje vertical) para cada valor de CC (eje horizontal). Dos controles definen el rango:</p>
+  <ul>
+   <li><b>Value at Min</b>: el valor del parámetro cuando el CC es 0.</li>
+   <li><b>Value at Max</b>: el valor del parámetro cuando el CC es 127.</li>
+  </ul>
+  <p><b>Gire el mando</b> situado junto a cada control para ajustarlo. Los cambios se aplican inmediatamente. El rango limita cuánto puede modificar el parámetro el controlador MIDI; por ejemplo, permite mantener la frecuencia de corte de un filtro dentro de un rango musical. Para invertir el sentido del control, ajuste <b>Value at Min</b> a un valor superior a <b>Value at Max</b>.</p>
+  <p><b>Pulse brevemente SELECT</b> o <b>BACK</b> para salir.</p>
+
+  <div class="note-block">Nota: El rango se guarda con el parámetro en el snapshot.</div>
+ </body>
+</html>

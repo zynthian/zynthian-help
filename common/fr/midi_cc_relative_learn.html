@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Apprentissage du mode relatif</h1>
+  <p>Les boutons et les faders des contrôleurs MIDI envoient généralement des valeurs <b>absolues</b> : la valeur CC (de 0 à 127) indique la position du contrôle. Les encodeurs sans fin envoient souvent des valeurs <b>relatives</b> : chaque message indique l'amplitude et le sens de rotation de l'encodeur. Il existe plusieurs formats relatifs ; zynthian détecte celui utilisé par votre encodeur à partir de ses mouvements.</p>
+
+  <h2>Quand cela se produit</h2>
+  <ul>
+   <li>Automatiquement, lorsque vous actionnez pour la première fois le contrôle MIDI après avoir appris un paramètre (<b>Chain learn</b> ou <b>Global learn</b>).</li>
+   <li>Lorsque vous sélectionnez <b>Learn Relative Mode</b> dans la sélection du mode CC (<b>Absolute / Relative Mode</b> dans les options du contrôle).</li>
+  </ul>
+  <p>Pendant l'apprentissage, les options du contrôle affichent <b>Relative Mode learning...</b> et le paramètre ne change pas : les valeurs reçues servent uniquement à détecter le mode.</p>
+
+  <h2>Procédure d'apprentissage</h2>
+  <p><b>Tournez l'encodeur de manière régulière dans un seul sens</b>, sur au moins quelques crans, sans vous arrêter. Le mode est détecté après 8 pas cohérents. Une pause de plus de 0,2 seconde entre les messages réinitialise le décompte ; continuez donc à tourner jusqu'à ce que le paramètre commence à suivre l'encodeur.</p>
+  <p>Le mode détecté s'affiche dans les options du contrôle et est enregistré avec le snapshot.</p>
+
+  <h2>Modes détectés</h2>
+  <ul>
+   <li><b>Relative Mode 1</b> : 55-63 en tournant vers le bas, 65-73 en tournant vers le haut (64 signifie aucun changement).</li>
+   <li><b>Relative Mode 2</b> : 118-127 en tournant vers le bas, 1-9 en tournant vers le haut (0 signifie aucun changement).</li>
+   <li><b>Relative Mode 3</b> : 7-15 en tournant vers le bas, 17-24 en tournant vers le haut (16 signifie aucun changement).</li>
+   <li><b>Absolute Mode</b> : toute valeur en dehors de ces plages active immédiatement le mode absolu ; le mouvement d'un bouton ou d'un fader standard est donc détecté comme absolu.</li>
+  </ul>
+  <p>Les modes relatifs 1 à 3 accélèrent le changement lorsque l'encodeur tourne plus vite. Le <b>Relative Mode 4</b> (valeurs inférieures à 64 vers le bas, 64 et au-delà vers le haut, sans accélération) et l'<b>Absolute Reverse</b> ne sont jamais détectés : sélectionnez-les dans la sélection du mode CC.</p>
+
+  <div class="note-block">Remarque : les paramètres à bascule (activé/désactivé) utilisent toujours le mode absolu. Si le mode détecté est incorrect, sélectionnez le mode dans la sélection du mode CC, ou choisissez <b>Learn Relative Mode</b> et tournez à nouveau l'encodeur.</div>
+ </body>
+</html>

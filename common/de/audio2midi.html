@@ -1,0 +1,51 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio &#x2794; MIDI-Ansicht</h1>
+  <p>Der Audio-zu-MIDI-Konverter hört die Audioeingänge ab und spielt die erkannten Noten als MIDI-Noten, sodass eine Gitarre, ein Bass, eine Stimme oder jedes andere Instrument die Synths von zynthian spielen kann. Er sendet Note-on- und Note-off-Befehle mit einer Velocity, die der Lautstärke der jeweils gespielten Note folgt, und optional pitch bend auf MIDI-Kanal 1.</p>
+  <p>Der Konverter verfügt über 2 Kanäle, jeweils mit einem Audioeingang und einem MIDI-Ausgang: <b>Audio &#x2794; MIDI 1</b> und <b>Audio &#x2794; MIDI 2</b>. Jeder Kanal hat eigene Erkennungseinstellungen und einen eigenen Ausgabemodus, z. B. Ausgang 1 mit pitch bend für einen Lead-Synth und Ausgang 2 ohne pitch bend für ein E-Piano. Die Ausgänge sind MIDI-Eingabegeräte, wie beispielsweise ein USB-Keyboard.</p>
+  <ul>
+   <li><b>Beide Kanäle am selben Audioeingang</b> (z. B. einer Gitarre): Jede chain kann festlegen, wie sie gespielt wird, indem sie mit Ausgang 1 oder Ausgang 2 verbunden wird. Bei gleichen Erkennungseinstellungen wird der Eingang für beide Kanäle nur einmal analysiert.</li>
+   <li><b>Jeder Kanal an einem eigenen Audioeingang</b> (z. B. eine Gitarre und ein Bass): Die beiden Kanäle sind unabhängig voneinander.</li>
+   <li>Ein Kanal, dessen Audioeingang auf <b>none</b> gesetzt ist, sendet nichts.</li>
+  </ul>
+  <div class="note-block">Hinweis: Standardmäßig ist nichts verbunden (bis Sie einen Ausgang mit einer chain verbinden, siehe unten), und es muss nichts aktiviert werden: Der Konverter funktioniert, sobald ein Audioeingang und ein MIDI-Ausgang verbunden sind, und analysiert nur die verbundenen Eingänge. Ein Ausgang beansprucht nur dann CPU, wenn er mit einer chain verbunden und mit einem Audioeingang gespeist wird. 2 monophone Ausgänge am selben Audioeingang mit denselben Erkennungseinstellungen beanspruchen genauso viel CPU wie ein Ausgang.</div>
+
+  <h2>Verbinden</h2>
+  <ol>
+   <li>Wählen Sie in der Ansicht <b>MIDI Input</b> jeder chain <b>Audio &#x2794; MIDI 1</b> oder <b>Audio &#x2794; MIDI 2</b> aus, um die chain mit diesem Ausgang zu verbinden. Hat der Kanal dieses Ausgangs noch keinen Audioeingang, wird Audioeingang 1 für ihn ausgewählt, sodass er sofort funktioniert. Verbinden Sie eine chain nicht mit beiden Ausgängen, solange diese denselben Eingang verwenden: Andernfalls wird jede Note zweimal gespielt.</li>
+   <li>Um den Audioeingang eines Kanals auszuwählen, öffnen Sie diese Ansicht für den Kanal und legen Sie auf der Seite <b>Audio</b> den <b>audio input</b> fest (siehe unten).</li>
+  </ol>
+  <p>In der Ansicht <b>MIDI Input Devices</b> (Admin-Menü) werden <b>Audio &#x2794; MIDI 1</b> und <b>Audio &#x2794; MIDI 2</b> zusammen mit den internen Geräten aufgeführt. Wählen Sie eines davon mit <b>Bold select</b> aus oder verwenden Sie <b>select</b> und wählen Sie <b>Audio &#x2794; MIDI controls</b>, um diese Ansicht für den jeweiligen Kanal zu öffnen. Der Titel lautet dann <b>Audio &#x2794; MIDI 1</b> oder <b>2</b>: Die Ansicht enthält die Seiten <b>Audio</b> und <b>MIDI</b> des Kanals. Die weiteren Optionen jedes Ausgangs (Eingabemodus, Sequencer-Aufnahme, Umbenennen usw.) entsprechen denen aller MIDI-Eingabegeräte.</p>
+
+  <h2>Seite „Audio“</h2>
+  <p><b>Drehen Sie Regler 1</b>, um den <b>audio input</b> des Kanals auszuwählen: einen der Audioeingänge von zynthian oder <b>none</b> (Standard); der Kanal sendet dann nichts.</p>
+  <p>Die Regler 2 bis 4 steuern die Erkennungseinstellungen des Kanals. Verwenden beide Kanäle denselben Audioeingang und dieselben Erkennungseinstellungen, wird das Signal nur einmal analysiert.</p>
+  <p><b>Drehen Sie Regler 2</b>, um den <b>Onset-Schwellenwert</b> einzustellen (-80 bis 0 dB, Standard: -60 dB). Eine Note beginnt, wenn ihr Pegel diesen Wert überschreitet. Stellen Sie den Wert höher als den Pegel der Hintergrundgeräusche des Eingangs ein (Brummen, Rauschen, Verstärkergeräusche), aber niedriger als den Pegel der leisesten gespielten Noten.</p>
+  <p><b>Drehen Sie Regler 3</b>, um den <b>Release-Schwellenwert</b> einzustellen (-90 bis 0 dB, Standard: -66 dB). Eine Note endet, wenn ihr Pegel unter diesen Wert fällt. Der Wert kann nicht höher als der Onset-Schwellenwert sein. Wenn er einige dB unter dem Onset-Schwellenwert liegt, werden Noten beim Ausklingen nicht wiederholt ein- und ausgeschaltet.</p>
+  <p><b>Drehen Sie Regler 4</b>, um den <b>Rauschfilter</b> einzustellen (0 bis 100, Standard: 15). Höhere Werte unterdrücken mehr unerwünschte Noten (Rauschen, Saitengeräusche, als Noten fehlinterpretierte Obertöne), führen aber dazu, dass Noten etwas später beginnen. Verringern Sie den Wert für eine schnellere Reaktion bei einem sauberen Signal.</p>
+
+  <h2>Seite „MIDI“</h2>
+  <p><b>Drehen Sie Regler 1</b>, um den <b>Modus</b> des Ausgangs auszuwählen:</p>
+  <ul>
+   <li><b>mono</b>: eine Note gleichzeitig (Melodie, Bass, Stimme, Sololinien). Schnell und präzise, von B0 bis G6 (30 bis 1600 Hz). Ändert sich eine Note ohne neuen Anschlag (Legato, Slide), wird die neue Note gespielt; wird dieselbe Note erneut angeschlagen, wird sie neu ausgelöst.</li>
+   <li><b>poly</b>: bis zu 6 Noten gleichzeitig (Akkorde), von C2 bis C7. Die polyphone Erkennung erfordert eine längere Analyse, daher beginnen die Noten später (etwa 0,1 bis 0,2 s) und beanspruchen mehr CPU.</li>
+  </ul>
+  <p><b>Drehen Sie Regler 2</b>, um <b>pitch bend</b> zu aktivieren (nur im monophonen Modus). Solange eine Note gehalten wird, folgt die Tonhöhe mithilfe von pitch-bend-Nachrichten, sodass Saitenziehen, Vibrato und Slides wie gespielt klingen, anstatt von Note zu Note zu springen. Eine plötzliche Tonhöhenänderung, etwa bei einem Hammer-on oder beim Greifen eines anderen Bundes, spielt weiterhin eine neue Note. Ein Bend, der den Bend-Bereich überschreitet, wird mit einer neuen Note fortgesetzt. Jede Note beginnt ohne Bend. Für Ausgang 1 ist die Funktion standardmäßig aktiviert, für Ausgang 2 deaktiviert.</p>
+  <p><b>Drehen Sie Regler 3</b>, um den <b>Bend-Bereich</b> festzulegen (1 bis 24 Halbtöne, Standard: 2). Er muss mit dem pitch-bend-Bereich des Synths übereinstimmen, der die Noten spielt. Andernfalls klingen Bends zu weit oder zu eng.</p>
+
+  <div class="note-block">Hinweis: pitch bend gilt für den gesamten MIDI-Kanal und wird daher nicht im polyphonen Modus gesendet. Wenn beide Kanäle dieselbe Analyse verwenden (gleicher Audioeingang und gleiche Erkennungseinstellungen) und beide Ausgänge polyphon sind, senden sie dieselben Noten.</div>
+
+  <h2>Tipps</h2>
+  <ul>
+   <li>Spielen Sie sauber: Abgedämpfte Saiten, sympathische Resonanzen und Effekte (Distortion, Reverb, Chorus) erzeugen zusätzliche Noten. Speisen Sie den Konverter mit dem trockenen Signal.</li>
+   <li>Wenn Noten nicht erkannt werden, senken Sie den Onset-Schwellenwert oder erhöhen Sie die Eingangsverstärkung. Werden Noten ohne Spielen ausgelöst, erhöhen Sie den Onset-Schwellenwert oder den Rauschfilter.</li>
+   <li>Der Audioeingang jedes Kanals wird separat analysiert, es sei denn, beide Kanäle verwenden denselben Audioeingang und dieselben Erkennungseinstellungen. In diesem Fall beanspruchen ein monophoner und ein polyphoner Ausgang zusammen so viel CPU wie beide Erkennungen; zwei monophone Ausgänge beanspruchen genauso viel CPU wie einer.</li>
+   <li>Im polyphonen Modus wird eine Note, die eine Oktave höher und nicht lauter als die tiefere Note ist, möglicherweise nicht erkannt (sie sieht wie ein Oberton der tieferen Note aus).</li>
+  </ul>
+
+ </body>
+</html>

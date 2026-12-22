@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Reproductor de audio</h1>
+  <p>El reproductor de audio reproduce archivos de audio (wav, flac, mp3, ogg, ...) y muestra la forma de onda del archivo cargado. Hay un <b>reproductor de audio global</b>, que se abre desde el menú <b>Play &amp; Record</b> o mediante la CUIA del reproductor de audio, que reproduce las grabaciones de audio y las envía a la chain principal. También puede añadir <b>procesadores de reproductor de audio</b> a sus chains: funcionan del mismo modo.</p>
+
+  <h2>Cargar un archivo</h2>
+  <p>Los archivos de audio se muestran como presets y las carpetas, como bancos:</p>
+  <ul>
+   <li>Abra la lista de archivos con la acción de banco y preset, como con cualquier procesador (consulte la <a href="preset.html">vista de presets</a>). Los bancos son <b>User Audio</b> (sus grabaciones y archivos cargados), <b>User Samples</b>, <b>System Audio</b> y <b>System Samples</b>.</li>
+   <li>Seleccione un archivo para cargarlo. Su forma de onda se mostrará en el reproductor.</li>
+   <li>Mantenga pulsado un archivo multicanal (4 canales o más) para ver la opción <b>Deconvolve</b>, que genera una respuesta a impulso (IR) a partir de la grabación.</li>
+  </ul>
+  <p>Puede cargar archivos de audio en el zynthian mediante webconf.</p>
+
+  <h2>Controles</h2>
+  <p>Los parámetros del reproductor están agrupados en páginas. Use los <b>botones UP / DOWN</b> para seleccionar una página y <b>gire los mandos</b> para ajustar los parámetros:</p>
+  <ul>
+   <li><b>main</b>:
+    <ul>
+     <li><b>record</b>: Inicia o detiene la grabación con la grabadora de audio.</li>
+     <li><b>transport</b>: Reproduce o detiene el archivo.</li>
+     <li><b>position</b>: Posición de reproducción.</li>
+     <li><b>loop</b>: <i>one-shot</i> reproduce el archivo una vez; <i>looping</i> lo repite (entre los marcadores de recorte).</li>
+    </ul>
+   </li>
+   <li><b>edit</b>:
+    <ul>
+     <li><b>crop start</b> / <b>crop end</b>: Reproduce solo una parte del archivo.</li>
+     <li><b>zoom</b>: Zoom horizontal de la forma de onda (también con la rueda del ratón). La vista sigue al último marcador que se haya movido.</li>
+     <li><b>v-zoom</b>: Zoom vertical de la forma de onda.</li>
+    </ul>
+   </li>
+   <li><b>speed</b>:
+    <ul>
+     <li><b>speed</b>: Velocidad de reproducción (de 0,1 a 4), sin cambiar el tono.</li>
+     <li><b>semitones</b> / <b>cents</b>: Desplazamiento del tono, sin cambiar la velocidad.</li>
+     <li><b>varispeed</b>: Cambia la velocidad y el tono a la vez, como una cinta. Los valores negativos reproducen hacia atrás. El valor cero (el centro) lo desactiva: reproducción normal.</li>
+    </ul>
+   </li>
+   <li><b>audio</b>:
+    <ul>
+     <li><b>left track</b> / <b>right track</b>: Seleccione qué canal del archivo se envía a cada salida. <i>mixdown</i> mezcla todos los canales.</li>
+     <li><b>gain</b>: Nivel de reproducción.</li>
+     <li><b>info</b>: Seleccione la información que se muestra en el reproductor: duración, posición, tiempo restante, frecuencia de muestreo o CODEC.</li>
+    </ul>
+   </li>
+   <li><b>cue markers</b>:
+    <ul>
+     <li><b>cue</b>: Selecciona un marcador de cue. La reproducción salta hasta él.</li>
+     <li><b>cue pos</b>: Mueve el marcador de cue seleccionado.</li>
+     <li><b>del/add</b>: Gire a la derecha para añadir un marcador de cue en la posición de reproducción; gire a la izquierda para eliminar el marcador seleccionado.</li>
+     <li><b>offset</b>: Desplaza la forma de onda ampliada.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>Los marcadores de cue se guardan para cada archivo. Los parámetros se pueden asignar mediante MIDI-learn, como en la <a href="chain_control.html">vista de control de chain</a>. Use los botones de transporte (PLAY, STOP, REC) para controlar el reproductor y la grabadora de audio.</p>
+
+  <div class="note-block">Nota: El reproductor de audio global envía la señal a la chain principal mediante su envío de mezcla auxiliar, compartido con el metrónomo. Cuando no hay ningún archivo cargado, solo están disponibles los controles de grabación y gain.</div>
+ </body>
+</html>

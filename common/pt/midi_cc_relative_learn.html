@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Aprendizagem do modo relativo</h1>
+  <p>Os knobs e faders dos controladores MIDI enviam normalmente valores <b>absolutos</b>: o valor CC (de 0 a 127) corresponde à posição do controlo. Os encoders sem fim enviam frequentemente valores <b>relativos</b>: cada mensagem indica quanto o encoder rodou e em que direção. Existem vários formatos relativos, por isso o zynthian aprende qual é o utilizado pelo seu encoder a partir dos movimentos efetuados.</p>
+
+  <h2>Quando acontece</h2>
+  <ul>
+   <li>Automaticamente, na primeira vez que move o controlo MIDI depois de aprender um parâmetro (<b>Chain learn</b> ou <b>Global learn</b>).</li>
+   <li>Quando seleciona <b>Learn Relative Mode</b> na seleção do modo CC (<b>Absolute / Relative Mode</b> nas opções do controlo).</li>
+  </ul>
+  <p>Durante a aprendizagem, as opções do controlo apresentam <b>Relative Mode learning...</b> e o parâmetro não se altera: os valores recebidos são utilizados apenas para detetar o modo.</p>
+
+  <h2>Como aprender</h2>
+  <p><b>Rode o encoder de forma contínua numa só direção</b>, pelo menos alguns cliques, sem parar. O modo é detetado após 8 passos consecutivos. Uma pausa superior a 0,2 segundos entre mensagens reinicia a contagem, por isso continue a rodar até o parâmetro acompanhar o encoder.</p>
+  <p>O modo detetado é apresentado nas opções do controlo e guardado com o snapshot.</p>
+
+  <h2>Modos detetados</h2>
+  <ul>
+   <li><b>Relative Mode 1</b>: 55-63 ao rodar para baixo, 65-73 ao rodar para cima (64 significa sem alteração).</li>
+   <li><b>Relative Mode 2</b>: 118-127 ao rodar para baixo, 1-9 ao rodar para cima (0 significa sem alteração).</li>
+   <li><b>Relative Mode 3</b>: 7-15 ao rodar para baixo, 17-24 ao rodar para cima (16 significa sem alteração).</li>
+   <li><b>Absolute Mode</b>: qualquer valor fora destes intervalos muda imediatamente para o modo absoluto, pelo que mover um knob ou fader normal é detetado como absoluto.</li>
+  </ul>
+  <p>Os modos relativos 1 a 3 aceleram a alteração quando o encoder roda mais depressa. O <b>Relative Mode 4</b> (valores inferiores a 64 para baixo, 64 e superiores para cima, sem aceleração) e o <b>Absolute Reverse</b> nunca são detetados: selecione-os na seleção do modo CC.</p>
+
+  <div class="note-block">Nota: os parâmetros Toggle (on/off) utilizam sempre o modo absoluto. Se for detetado o modo errado, selecione o modo na seleção do modo CC ou escolha <b>Learn Relative Mode</b> e volte a rodar o encoder.</div>
+ </body>
+</html>

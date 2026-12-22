@@ -1,0 +1,27 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Vue des niveaux audio</h1>
+  <p>La vue des niveaux audio donne accès au mixer matériel de la carte son (mixer ALSA) : gains d’entrée, volumes de sortie, commutateurs et autres réglages fournis par l’interface audio. Les paramètres disponibles dépendent de la carte son. Si l’amplificateur casque du zynthian ou la sortie casque du Raspberry Pi est activé, son volume est également affiché.</p>
+
+  <p>Vous pouvez ouvrir la vue des niveaux audio :</p>
+  <ul>
+   <li>Depuis le <b>menu principal</b>, avec le bouton <b>Audio Levels</b>, lorsque votre disposition d’écran l’affiche.</li>
+   <li>Depuis la vue <b>Audio Input</b> d’une chain, en effectuant une <b>pression longue</b> sur une entrée physique. Seuls les paramètres de cette entrée sont affichés.</li>
+   <li>Depuis la vue <b>Audio Output</b> d’une chain, en effectuant une <b>pression longue</b> sur une sortie physique. Seuls les paramètres de cette sortie sont affichés.</li>
+  </ul>
+
+  <p>Les paramètres sont regroupés par pages, avec jusqu’à 4 paramètres par page, comme dans la <a href="chain_control.html">vue de contrôle de chain</a> :</p>
+  <ul>
+   <li><b>Tournez les boutons</b> pour régler les paramètres affichés sur la page.</li>
+   <li>Utilisez les <b>boutons UP / DOWN</b> pour sélectionner une page.</li>
+   <li><b>Appuyez brièvement sur un bouton</b> pour effectuer le MIDI-learn de son paramètre, et effectuez une <b>pression longue</b> pour afficher les options du paramètre. Consultez la <a href="chain_control.html">vue de contrôle de chain</a> pour plus de détails.</li>
+   <li><b>Appuyez brièvement sur BACK</b> pour quitter.</li>
+  </ul>
+
+  <p>Certaines cartes son proposent des commutateurs <b>Stereo</b> : lorsqu’une paire de canaux est configurée en stéréo, le réglage du niveau d’un canal de la paire règle également celui de l’autre.</p>
+ </body>
+</html>

@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Lettore audio</h1>
+  <p>Il lettore audio riproduce file audio (wav, flac, mp3, ogg, ...) e mostra la forma d’onda del file caricato. È disponibile un <b>lettore audio globale</b>, accessibile dal menu <b>Play &amp; Record</b> o tramite la relativa CUIA, che riproduce le registrazioni audio e invia il segnale alla chain principale. È inoltre possibile aggiungere <b>processor lettore audio</b> alle proprie chain: funzionano allo stesso modo.</p>
+
+  <h2>Caricamento di un file</h2>
+  <p>I file audio sono presentati come preset e le cartelle come bank:</p>
+  <ul>
+   <li>Aprire l’elenco dei file con l’azione bank &amp; preset, come per qualsiasi processor (consultare la <a href="preset.html">vista dei preset</a>). I bank sono <b>User Audio</b> (registrazioni e file caricati), <b>User Samples</b>, <b>System Audio</b> e <b>System Samples</b>.</li>
+   <li>Selezionare un file per caricarlo. La sua forma d’onda viene visualizzata nel lettore.</li>
+   <li>Tenere premuto su un file multicanale (4 canali o più) per visualizzare l’opzione <b>Deconvolve</b>, che genera una impulse response (IR) dalla registrazione.</li>
+  </ul>
+  <p>È possibile caricare file audio su zynthian tramite webconf.</p>
+
+  <h2>Controlli</h2>
+  <p>I parametri del lettore sono raggruppati in pagine. Usare i <b>pulsanti UP / DOWN</b> per selezionare una pagina e <b>ruotare le manopole</b> per regolare i parametri:</p>
+  <ul>
+   <li><b>main</b>:
+    <ul>
+     <li><b>record</b>: Avviare/interrompere la registrazione con l’audio recorder.</li>
+     <li><b>transport</b>: Riprodurre o interrompere il file.</li>
+     <li><b>position</b>: Posizione di riproduzione.</li>
+     <li><b>loop</b>: <i>one-shot</i> riproduce il file una volta; <i>looping</i> lo ripete (tra i marker di crop).</li>
+    </ul>
+   </li>
+   <li><b>edit</b>:
+    <ul>
+     <li><b>crop start</b> / <b>crop end</b>: Riprodurre solo una parte del file.</li>
+     <li><b>zoom</b>: Zoom orizzontale della forma d’onda (anche con la rotellina del mouse). La visualizzazione segue l’ultimo marker spostato.</li>
+     <li><b>v-zoom</b>: Zoom verticale della forma d’onda.</li>
+    </ul>
+   </li>
+   <li><b>speed</b>:
+    <ul>
+     <li><b>speed</b>: Velocità di riproduzione (da 0.1 a 4), senza modificare il pitch.</li>
+     <li><b>semitones</b> / <b>cents</b>: Trasposizione del pitch, senza modificare la velocità.</li>
+     <li><b>varispeed</b>: Modifica contemporaneamente velocità e pitch, come su un nastro. I valori negativi riproducono all’indietro. Il valore zero (al centro) lo disattiva: riproduzione normale.</li>
+    </ul>
+   </li>
+   <li><b>audio</b>:
+    <ul>
+     <li><b>left track</b> / <b>right track</b>: Scegliere quale canale del file inviare a ciascuna uscita. <i>mixdown</i> combina tutti i canali.</li>
+     <li><b>gain</b>: Livello di riproduzione.</li>
+     <li><b>info</b>: Scegliere le informazioni mostrate nel lettore: durata, posizione, tempo rimanente, sample rate o CODEC.</li>
+    </ul>
+   </li>
+   <li><b>cue markers</b>:
+    <ul>
+     <li><b>cue</b>: Selezionare un cue marker. La riproduzione salta alla relativa posizione.</li>
+     <li><b>cue pos</b>: Spostare il cue marker selezionato.</li>
+     <li><b>del/add</b>: Ruotare verso destra per aggiungere un cue marker nella posizione di riproduzione; ruotare verso sinistra per eliminare il marker selezionato.</li>
+     <li><b>offset</b>: Scorrere la forma d’onda ingrandita.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>I cue marker vengono salvati per ogni file. È possibile effettuare il MIDI-learning dei parametri come nella <a href="chain_control.html">vista di controllo della chain</a>. Usare i pulsanti di trasporto (PLAY, STOP, REC) per controllare il lettore e l’audio recorder.</p>
+
+  <div class="note-block">Nota: il lettore audio globale invia il segnale alla chain principale tramite il suo bus ausiliario di mix, condiviso con il metronomo. Quando non è caricato alcun file, sono disponibili solo i controlli record e gain.</div>
+ </body>
+</html>

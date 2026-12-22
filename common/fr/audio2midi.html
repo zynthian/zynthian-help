@@ -1,0 +1,51 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio &#x2794; MIDI View</h1>
+  <p>Le convertisseur audio vers MIDI écoute les entrées audio et joue les notes qu’il détecte sous forme de notes MIDI. Une guitare, une basse, une voix ou tout autre instrument peut ainsi jouer sur les synthés de zynthian. Il envoie des messages note on / note off avec une vélocité qui suit l’intensité de chaque note jouée et, en option, des messages de pitch bend sur le canal MIDI 1.</p>
+  <p>Il dispose de 2 canaux, chacun avec une entrée audio et une sortie MIDI : <b>Audio &#x2794; MIDI 1</b> et <b>Audio &#x2794; MIDI 2</b>. Chaque canal possède ses propres paramètres de détection et son propre mode de sortie. Par exemple, la sortie 1 peut envoyer du pitch bend à un synthé lead, tandis que la sortie 2 n’en envoie pas à un piano électrique. Les sorties sont des périphériques d’entrée MIDI, comme un clavier USB.</p>
+  <ul>
+   <li><b>Les deux canaux utilisent la même entrée audio</b> (par exemple, une guitare) : chaque chain peut choisir la sortie à utiliser en se connectant à la sortie 1 ou 2. Si les paramètres de détection sont identiques, le signal d’entrée est analysé une seule fois pour les deux canaux.</li>
+   <li><b>Chaque canal utilise sa propre entrée audio</b> (par exemple, une guitare et une basse) : les 2 canaux sont indépendants.</li>
+   <li>Un canal dont l’entrée audio est réglée sur <b>none</b> n’envoie rien.</li>
+  </ul>
+  <div class="note-block">Remarque : Rien n’est connecté par défaut (vous devez connecter une sortie à une chain, voir ci-dessous) et aucune activation n’est nécessaire : le convertisseur fonctionne dès qu’une entrée audio et une sortie MIDI sont connectées, et n’analyse que les connexions actives. Une sortie n’utilise du CPU que lorsqu’elle est connectée à une chain et reçoit un signal audio. Deux sorties monophoniques utilisant la même entrée audio et les mêmes paramètres de détection consomment autant de CPU qu’une seule.</div>
+
+  <h2>Connexion</h2>
+  <ol>
+   <li>Dans la vue <b>MIDI Input</b> de chaque chain, sélectionnez <b>Audio &#x2794; MIDI 1</b> ou <b>Audio &#x2794; MIDI 2</b> pour connecter la chain à cette sortie. Si aucune entrée audio n’est encore affectée au canal de cette sortie, l’entrée audio 1 lui est attribuée afin qu’elle fonctionne immédiatement. Ne connectez pas une chain aux deux sorties lorsqu’elles partagent la même entrée : chaque note serait jouée deux fois.</li>
+   <li>Pour choisir l’entrée audio d’un canal, ouvrez cette vue pour le canal, puis réglez son <b>audio input</b> dans la page <b>Audio</b> (voir ci-dessous).</li>
+  </ol>
+  <p>Dans la vue <b>MIDI Input Devices</b> (menu d’administration), <b>Audio &#x2794; MIDI 1</b> et <b>Audio &#x2794; MIDI 2</b> apparaissent dans la liste des périphériques internes. Faites une <b>sélection avec le bouton</b> ou <b>sélectionnez</b> l’un d’eux, puis choisissez <b>Audio &#x2794; MIDI controls</b> pour ouvrir cette vue pour le canal correspondant, intitulée <b>Audio &#x2794; MIDI 1</b> ou <b>2</b> : les pages <b>Audio</b> et <b>MIDI</b> du canal. Les autres options de chaque sortie (input mode, sequencer capture, rename, etc.) sont identiques à celles de tout périphérique d’entrée MIDI.</p>
+
+  <h2>Page Audio</h2>
+  <p><b>Tournez le bouton 1</b> pour sélectionner l’<b>audio input</b> du canal : une des entrées audio de zynthian ou <b>none</b> (par défaut). Le canal n’envoie alors rien.</p>
+  <p>Les boutons 2 à 4 contrôlent les paramètres de détection du canal. Lorsque les deux canaux utilisent la même entrée audio et les mêmes paramètres de détection, le signal est analysé une seule fois pour les deux.</p>
+  <p><b>Tournez le bouton 2</b> pour régler le <b>seuil de déclenchement</b> (-80 à 0 dB, -60 dB par défaut). Une note commence lorsque son niveau dépasse ce seuil. Réglez-le au-dessus du niveau du bruit de fond de l’entrée (ronflement, souffle, bruit d’amplificateur), mais en dessous du niveau des notes les plus douces que vous jouez.</p>
+  <p><b>Tournez le bouton 3</b> pour régler le <b>seuil de relâchement</b> (-90 à 0 dB, -66 dB par défaut). Une note s’arrête lorsque son niveau passe sous ce seuil. Celui-ci ne peut pas dépasser le seuil de déclenchement. Le régler quelques dB en dessous du seuil de déclenchement évite que les notes ne s’activent et ne se coupent de façon répétée pendant leur décroissance.</p>
+  <p><b>Tournez le bouton 4</b> pour régler le <b>filtre anti-bruit</b> (0 à 100, 15 par défaut). Plus la valeur est élevée, plus les fausses notes sont rejetées (bruit, crissements de cordes, harmoniques interprétées comme des notes), mais les notes démarrent un peu plus tard. Réduisez la valeur pour obtenir une réponse plus rapide avec un signal propre.</p>
+
+  <h2>Page MIDI</h2>
+  <p><b>Tournez le bouton 1</b> pour sélectionner le <b>mode</b> de sortie :</p>
+  <ul>
+   <li><b>mono</b> : une note à la fois (mélodie, basse, voix, lignes solo). Détection rapide et précise, de B0 à G6 (30 à 1 600 Hz). Si une note change sans nouvelle attaque (legato, slide), la nouvelle note est jouée ; si vous pincez à nouveau la même note, elle est redéclenchée.</li>
+   <li><b>poly</b> : jusqu’à 6 notes simultanément (accords), de C2 à C7. La détection polyphonique nécessite une analyse plus longue : les notes démarrent donc plus tard (environ 0,1 à 0,2 s) et elle utilise davantage de CPU.</li>
+  </ul>
+  <p><b>Tournez le bouton 2</b> pour activer le <b>pitch bend</b> (uniquement en mode monophonique). Tant qu’une note est maintenue, sa hauteur est suivie par des messages de pitch bend. Les bends de cordes, le vibrato et les slides sont ainsi reproduits tels qu’ils sont joués, au lieu de passer d’une note à l’autre. Un changement soudain de hauteur, comme un hammer-on ou le passage à une autre frette, joue toujours une nouvelle note. Un bend dépassant la plage de pitch bend se poursuit sur une nouvelle note. Chaque note commence sans bend. Le pitch bend est activé par défaut pour la sortie 1 et désactivé pour la sortie 2.</p>
+  <p><b>Tournez le bouton 3</b> pour régler la <b>plage de bend</b> (1 à 24 demi-tons, 2 par défaut). Elle doit correspondre à la plage de pitch bend du synthé qui joue les notes ; sinon, les bends sembleront trop larges ou trop étroits.</p>
+
+  <div class="note-block">Remarque : Le pitch bend s’applique à l’ensemble du canal MIDI et n’est donc pas envoyé en mode polyphonique. Si les deux canaux partagent une même analyse (même entrée audio et mêmes paramètres de détection) et que les deux sorties sont polyphoniques, elles envoient les mêmes notes.</div>
+
+  <h2>Conseils</h2>
+  <ul>
+   <li>Jouez proprement : les cordes étouffées, la résonance sympathique et les effets (distorsion, reverb, chorus) produisent des notes supplémentaires. Envoyez le signal non traité au convertisseur.</li>
+   <li>Si des notes ne sont pas détectées, abaissez le seuil de déclenchement ou augmentez le gain d’entrée. Si des notes sont déclenchées sans que vous jouiez, augmentez le seuil de déclenchement ou le filtre anti-bruit.</li>
+   <li>L’entrée audio de chaque canal est analysée séparément, sauf si les deux canaux utilisent la même entrée audio et les mêmes paramètres de détection. Dans ce cas, une sortie monophonique et une sortie polyphonique utilisent le CPU nécessaire aux deux détections, tandis que deux sorties monophoniques en utilisent autant qu’une seule.</li>
+   <li>En mode polyphonique, une note doublée à l’octave supérieure et dont le niveau ne dépasse pas celui de la note inférieure peut ne pas être détectée (elle est interprétée comme une harmonique de la note inférieure).</li>
+  </ul>
+
+ </body>
+</html>

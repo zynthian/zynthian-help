@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Aprendizaje del modo relativo</h1>
+  <p>Los knobs y faders de los controladores MIDI suelen enviar valores <b>absolutos</b>: el valor CC (de 0 a 127) indica la posición del control. En cambio, los encoders sin fin suelen enviar valores <b>relativos</b>: cada mensaje indica cuánto ha girado el encoder y en qué dirección. Existen varios formatos relativos, por lo que zynthian aprende cuál utiliza el encoder a partir de sus movimientos.</p>
+
+  <h2>Cuándo se activa</h2>
+  <ul>
+   <li>Automáticamente, la primera vez que mueve el control MIDI después de aprender un parámetro (<b>Chain learn</b> o <b>Global learn</b>).</li>
+   <li>Al seleccionar <b>Learn Relative Mode</b> en la selección del modo CC (<b>Absolute / Relative Mode</b> en las opciones del control).</li>
+  </ul>
+  <p>Durante el aprendizaje, las opciones del control muestran <b>Relative Mode learning...</b> y el parámetro no cambia: los valores recibidos solo se utilizan para detectar el modo.</p>
+
+  <h2>Cómo aprender el modo</h2>
+  <p><b>Gire el encoder de forma constante en una dirección</b>, al menos unos cuantos clics, sin hacer pausas. El modo se detecta tras 8 pasos consecutivos. Si transcurren más de 0,2 segundos entre mensajes, el contador vuelve a empezar, así que siga girando hasta que el parámetro responda al encoder.</p>
+  <p>El modo detectado se muestra en las opciones del control y se guarda con el snapshot.</p>
+
+  <h2>Modos detectados</h2>
+  <ul>
+   <li><b>Relative Mode 1</b>: de 55 a 63 al girar hacia abajo y de 65 a 73 al girar hacia arriba (64 no produce cambios).</li>
+   <li><b>Relative Mode 2</b>: de 118 a 127 al girar hacia abajo y de 1 a 9 al girar hacia arriba (0 no produce cambios).</li>
+   <li><b>Relative Mode 3</b>: de 7 a 15 al girar hacia abajo y de 17 a 24 al girar hacia arriba (16 no produce cambios).</li>
+   <li><b>Absolute Mode</b>: cualquier valor fuera de esos rangos activa inmediatamente el modo absoluto, por lo que al mover un knob o fader normal se detecta el modo absoluto.</li>
+  </ul>
+  <p>Los modos relativos 1 a 3 aceleran el cambio cuando el encoder gira más rápido. <b>Relative Mode 4</b> (valores inferiores a 64 para girar hacia abajo y de 64 en adelante para girar hacia arriba, sin aceleración) y <b>Absolute Reverse</b> nunca se detectan: selecciónelos en la selección del modo CC.</p>
+
+  <div class="note-block">Nota: Los parámetros de tipo Toggle (activado/desactivado) siempre utilizan el modo absoluto. Si se detecta el modo incorrecto, seleccione el modo en la selección del modo CC o elija <b>Learn Relative Mode</b> y vuelva a girar el encoder.</div>
+ </body>
+</html>

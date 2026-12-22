@@ -1,0 +1,39 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Steuerungsoptionen</h1>
+  <p>Im Menü „Steuerungsoptionen“ wird ein Parameter eines Prozessors konfiguriert: seine Anzeige und seine Steuerung per MIDI. Öffnen Sie das Menü mit einem <b>langen Druck</b> auf den Regler des Parameters in einer Steuerungsansicht.</p>
+  <p><b>Drehen Sie den Auswahlregler</b>, um eine Option hervorzuheben. Ihre Beschreibung wird neben der Liste angezeigt. Mit einem <b>kurzen Druck auf SELECT</b> wählen Sie die Option aus. Mit <b>BACK</b> schließen Sie das Menü. Die angezeigten Optionen hängen vom Parametertyp ab.</p>
+
+  <h2>Allgemein</h2>
+  <ul>
+   <li><b>Chain Controller</b>: Ist diese Option aktiviert, wird der Parameter zu den Seiten des Chain Controllers hinzugefügt, und zwar an den Anfang der Steuerungsseiten der Chain. So entsteht eine Liste der Lieblingsparameter der Chain.</li>
+   <li><b>Leeren</b> (nur Datei- und Verzeichnisparameter): Den ausgewählten Pfad leeren.</li>
+  </ul>
+
+  <h2>X-Y-Touchpad</h2>
+  <p>Numerische Parameter können gemeinsam über ein Touchpad gesteuert werden, jeweils einer pro Achse.</p>
+  <ul>
+   <li><b>Touchpad anzeigen</b>: Das X-Y-Touchpad anzeigen. Nur verfügbar, wenn beiden Achsen ein Parameter zugewiesen ist.</li>
+   <li><b>X-Achse</b>: Aktivieren, um den Parameter mit der horizontalen Achse des Touchpads zu steuern. Der aktuell zugewiesene Parameter wird nach dem Pfeil angezeigt.</li>
+   <li><b>Y-Achse</b>: Aktivieren, um den Parameter mit der vertikalen Achse des Touchpads zu steuern.</li>
+  </ul>
+
+  <h2>MIDI-Learn</h2>
+  <ul>
+   <li><b>Automatisieren</b>: Ist diese Option aktiviert, kann der Step-Sequencer Automationen für den Parameter aufnehmen und wiedergeben.</li>
+   <li><b>Momentary => Latch</b> (nur Toggle-Parameter): Ist diese Option aktiviert, schaltet jeder Druck auf eine Momentary-Taste Ihres MIDI-Controllers den Parameter um. Andernfalls ist der Parameter nur aktiviert, solange die Taste gedrückt ist.</li>
+   <li><b>Entprellen</b> (nur Toggle-Parameter): Schnelle, wiederholte Änderungen (Prellen), die von manchen Tasten gesendet werden, ignorieren. Innerhalb von 20 ms wird nur der letzte Wert angewendet.</li>
+   <li><b>Absoluter / relativer Modus</b> (nur für gelernte numerische Parameter): Zeigt an, wie die MIDI-CC-Werte interpretiert werden. Wählen Sie diese Option, um den Modus zu ändern: absolut (Regler und Fader), absolut umgekehrt, einen der relativen Modi für Endlos-Encoder oder <a href="midi_cc_relative_learn.html">den relativen Modus anhand der Encoderbewegungen zu erlernen</a>.</li>
+   <li><b>CC-Wertebereich</b> (nur für gelernte numerische Parameter): Legt fest, wie die MIDI-CC-Werte (0 bis 127) den Parameterwerten zugeordnet werden. Siehe die <a href="midi_cc_range.html">Ansicht „CC-Wertebereich“</a>.</li>
+   <li><b>Chain-Learn...</b>: Einen MIDI-CC für den Parameter lernen und an die Chain binden. Der Parameter reagiert nur, wenn die Chain ausgewählt ist. Bewegen Sie einen Regler oder Fader auf Ihrem MIDI-Controller, um den Lernvorgang abzuschließen.</li>
+   <li><b>Globales Learn...</b>: Einen MIDI-CC für den Parameter lernen und global zuweisen. Der Parameter reagiert unabhängig davon, welche Chain ausgewählt ist.</li>
+   <li><b>Gelernte MIDI-Eingänge</b>: Die MIDI-Eingabegeräte auswählen, auf die der zugewiesene CC reagiert.</li>
+   <li><b>[CHx, CCy] verlernen</b>: Die MIDI-CC-Zuweisung des Parameters entfernen.</li>
+   <li><b>Alle Steuerungen verlernen</b>: Nach einer Bestätigung die MIDI-CC-Zuweisungen aller Parameter des Prozessors entfernen.</li>
+  </ul>
+ </body>
+</html>

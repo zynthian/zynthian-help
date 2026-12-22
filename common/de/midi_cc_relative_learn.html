@@ -1,0 +1,32 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Relative-Mode-Learning</h1>
+  <p>Regler und Fader auf MIDI-Controllern senden normalerweise <b>absolute</b> Werte: Der CC-Wert (0 bis 127) gibt die Position des Bedienelements an. Endlos-Encoder senden häufig stattdessen <b>relative</b> Werte: Jede Nachricht gibt an, wie weit und in welche Richtung der Encoder gedreht wurde. Da es verschiedene relative Formate gibt, erkennt zynthian anhand der Bewegungen, welches Format Ihr Encoder verwendet.</p>
+
+  <h2>Wann es geschieht</h2>
+  <ul>
+   <li>Automatisch, wenn Sie ein MIDI-Bedienelement nach dem Lernen eines Parameters zum ersten Mal bewegen (<b>Chain learn</b> oder <b>Global learn</b>).</li>
+   <li>Wenn Sie in der CC-Modusauswahl (<b>Absolute / Relative Mode</b> in den Bedienelementoptionen) die Option <b>Learn Relative Mode</b> auswählen.</li>
+  </ul>
+  <p>Während des Lernvorgangs wird in den Bedienelementoptionen <b>Relative Mode learning...</b> angezeigt, und der Parameter ändert sich nicht: Die empfangenen Werte werden ausschließlich zur Erkennung des Modus verwendet.</p>
+
+  <h2>So lernen Sie den Modus</h2>
+  <p><b>Drehen Sie den Encoder gleichmäßig in eine Richtung</b>, mindestens einige Rastungen lang und ohne Pause. Der Modus wird nach 8 gleichmäßigen Schritten erkannt. Eine Pause von mehr als 0,2 Sekunden zwischen den Nachrichten setzt die Zählung zurück. Drehen Sie daher weiter, bis der Parameter dem Encoder folgt.</p>
+  <p>Der erkannte Modus wird in den Bedienelementoptionen angezeigt und mit dem snapshot gespeichert.</p>
+
+  <h2>Erkannte Modi</h2>
+  <ul>
+   <li><b>Relative Mode 1</b>: 55–63 beim Drehen nach unten, 65–73 beim Drehen nach oben (64 bedeutet keine Änderung).</li>
+   <li><b>Relative Mode 2</b>: 118–127 beim Drehen nach unten, 1–9 beim Drehen nach oben (0 bedeutet keine Änderung).</li>
+   <li><b>Relative Mode 3</b>: 7–15 beim Drehen nach unten, 17–24 beim Drehen nach oben (16 bedeutet keine Änderung).</li>
+   <li><b>Absolute Mode</b>: Jeder Wert außerhalb dieser Bereiche schaltet sofort in den absoluten Modus um. Dadurch wird das Bewegen eines normalen Reglers oder Faders als absolut erkannt.</li>
+  </ul>
+  <p>Bei den Relative Modes 1 bis 3 wird die Änderung beschleunigt, wenn der Encoder schneller gedreht wird. <b>Relative Mode 4</b> (Werte unter 64 für abwärts, 64 und darüber für aufwärts, ohne Beschleunigung) und <b>Absolute Reverse</b> werden nie erkannt. Wählen Sie diese Modi in der CC-Modusauswahl aus.</p>
+
+  <div class="note-block">Hinweis: Toggle-Parameter (ein/aus) verwenden immer den absoluten Modus. Wenn der falsche Modus erkannt wird, wählen Sie den Modus in der CC-Modusauswahl aus oder wählen Sie <b>Learn Relative Mode</b> und drehen Sie den Encoder erneut.</div>
+ </body>
+</html>

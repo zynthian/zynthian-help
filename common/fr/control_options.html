@@ -1,0 +1,39 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Options de contrôle</h1>
+  <p>Le menu des options de contrôle permet de configurer un paramètre d’un processeur : son affichage et son contrôle par MIDI. Ouvrez-le en effectuant une <b>pression longue</b> sur le bouton du paramètre dans une vue de contrôle.</p>
+  <p><b>Tournez le bouton de sélection</b> pour mettre une option en surbrillance : sa description s’affiche à côté de la liste. <b>Appuyez brièvement sur SELECT</b> pour la sélectionner, puis sur <b>BACK</b> pour fermer le menu. Les options affichées dépendent du type de paramètre.</p>
+
+  <h2>Général</h2>
+  <ul>
+   <li><b>Chain Controller</b> : lorsque cette option est cochée, le paramètre est ajouté aux pages du chain controller, au début des pages de contrôle du chain. Il sert de liste de paramètres favoris du chain.</li>
+   <li><b>Effacer</b> (paramètres de fichier et de répertoire uniquement) : efface le chemin sélectionné.</li>
+  </ul>
+
+  <h2>Pavé tactile X-Y</h2>
+  <p>Les paramètres numériques peuvent être contrôlés simultanément à l’aide d’un pavé tactile, un paramètre sur chaque axe.</p>
+  <ul>
+   <li><b>Afficher le pavé tactile</b> : affiche le pavé tactile X-Y. Disponible uniquement lorsque les deux axes ont un paramètre associé.</li>
+   <li><b>Axe X</b> : cochez cette option pour contrôler le paramètre avec l’axe horizontal du pavé tactile. Le paramètre actuellement assigné s’affiche après la flèche.</li>
+   <li><b>Axe Y</b> : cochez cette option pour contrôler le paramètre avec l’axe vertical du pavé tactile.</li>
+  </ul>
+
+  <h2>MIDI learn</h2>
+  <ul>
+   <li><b>Automatiser</b> : lorsque cette option est cochée, le séquenceur pas à pas peut enregistrer et lire l’automation du paramètre.</li>
+   <li><b>Momentané =&gt; Verrouillage</b> (paramètres à bascule uniquement) : lorsque cette option est cochée, chaque pression sur un bouton momentané de votre contrôleur MIDI fait basculer le paramètre. Sinon, le paramètre reste activé tant que le bouton est enfoncé.</li>
+   <li><b>Antirebond</b> (paramètres à bascule uniquement) : ignore les changements rapides répétés (rebonds) envoyés par certains boutons ; seule la dernière valeur reçue dans un délai de 20 ms est appliquée.</li>
+   <li><b>Mode absolu / relatif</b> (paramètres numériques appris uniquement) : indique comment les valeurs MIDI CC sont interprétées. Sélectionnez cette option pour changer de mode : absolu (boutons et faders), absolu inversé, l’un des modes relatifs utilisés par les encodeurs sans fin, ou <a href="midi_cc_relative_learn.html">apprendre le mode relatif</a> à partir des mouvements de l’encodeur.</li>
+   <li><b>Plage de valeurs CC</b> (paramètres numériques appris uniquement) : définit la correspondance entre les valeurs MIDI CC (de 0 à 127) et les valeurs du paramètre. Consultez la <a href="midi_cc_range.html">vue Plage de valeurs CC</a>.</li>
+   <li><b>Chain learn...</b> : apprend un MIDI CC pour le paramètre, associé au chain : il réagit uniquement lorsque le chain est sélectionné. Déplacez un bouton ou un fader de votre contrôleur MIDI pour terminer l’apprentissage.</li>
+   <li><b>Global learn...</b> : apprend un MIDI CC pour le paramètre, associé globalement : il réagit quel que soit le chain sélectionné.</li>
+   <li><b>Entrées MIDI apprises</b> : sélectionnez les périphériques d’entrée MIDI auxquels le CC associé réagit.</li>
+   <li><b>Unlearn [CHx, CCy]</b> : supprime l’association MIDI CC du paramètre.</li>
+   <li><b>Unlearn all controls</b> : après confirmation, supprime les associations MIDI CC de tous les paramètres du processeur.</li>
+  </ul>
+ </body>
+</html>

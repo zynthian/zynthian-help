@@ -1,0 +1,20 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Vista dell'intervallo dei valori CC</h1>
+  <p>La vista dell'intervallo dei valori CC imposta la mappatura dei valori di un MIDI CC (da 0 a 127) su un parametro appreso tramite MIDI-learn. Per aprirla, selezionare <b>CC Value Range</b> nelle opzioni del parametro (<b>pressione prolungata</b> sulla manopola del parametro in una vista di controllo). È disponibile solo per i parametri numerici.</p>
+
+  <p>Il grafico mostra il valore del parametro (asse verticale) per ciascun valore CC (asse orizzontale). Due controlli impostano l'intervallo:</p>
+  <ul>
+   <li><b>Value at Min</b>: il valore del parametro quando il CC è 0.</li>
+   <li><b>Value at Max</b>: il valore del parametro quando il CC è 127.</li>
+  </ul>
+  <p><b>Ruotare la manopola</b> accanto a ciascun controllo per regolarlo. Le modifiche vengono applicate immediatamente. L'intervallo limita l'ampiezza con cui il controller MIDI può modificare il parametro, ad esempio per mantenere la frequenza di cutoff di un filtro entro un intervallo musicale. Impostare <b>Value at Min</b> su un valore superiore a <b>Value at Max</b> per invertire la direzione del controllo.</p>
+  <p><b>Premere brevemente SELECT</b> o <b>BACK</b> per uscire.</p>
+
+  <div class="note-block">Nota: l'intervallo viene salvato con il parametro nello snapshot.</div>
+ </body>
+</html>

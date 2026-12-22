@@ -1,0 +1,51 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Áudio &#x2794; Vista MIDI</h1>
+  <p>O conversor de áudio para MIDI ouve as entradas de áudio e reproduz as notas que deteta como notas MIDI, permitindo que uma guitarra, um baixo, uma voz ou qualquer outro instrumento toque os synths do zynthian. Envia note on / note off com uma velocity que acompanha o volume com que cada nota é tocada e, opcionalmente, pitch bend, no canal MIDI 1.</p>
+  <p>Tem 2 canais, cada um com uma entrada de áudio e uma saída MIDI, <b>Áudio &#x2794; MIDI 1</b> e <b>Áudio &#x2794; MIDI 2</b>. Cada canal tem as suas próprias definições de deteção e modo de saída, por exemplo, a saída 1 com pitch bend para um lead synth e a saída 2 sem pitch bend para um piano elétrico. As saídas são dispositivos de entrada MIDI, como um teclado USB.</p>
+  <ul>
+   <li><b>Ambos os canais na mesma entrada de áudio</b> (por exemplo, uma guitarra): cada chain pode escolher como é tocada, ligando-se à saída 1 ou à saída 2. Com as mesmas definições de deteção, a entrada é analisada uma vez para ambos os canais.</li>
+   <li><b>Cada canal na sua própria entrada de áudio</b> (por exemplo, uma guitarra e um baixo): são 2 canais independentes.</li>
+   <li>Um canal cuja entrada de áudio é <b>none</b> não envia nada.</li>
+  </ul>
+  <div class="note-block">Nota: Por predefinição, não há nada ligado (até ligar uma saída a uma chain, ver abaixo) e não é necessário ativar nada: o conversor funciona assim que uma entrada de áudio e uma saída MIDI estão ligadas, analisando apenas o que está ligado. Uma saída só utiliza CPU enquanto estiver ligada a uma chain e receber sinal de uma entrada de áudio. 2 saídas monofónicas na mesma entrada de áudio, com as mesmas definições de deteção, consomem o mesmo que uma.</div>
+
+  <h2>Ligação</h2>
+  <ol>
+   <li>Na vista <b>MIDI Input</b> de cada chain, selecione <b>Áudio &#x2794; MIDI 1</b> ou <b>Áudio &#x2794; MIDI 2</b> para ligar a chain a essa saída. Se o canal dessa saída ainda não tiver uma entrada de áudio, será selecionada a entrada de áudio 1, para que funcione de imediato. Não ligue uma chain a ambas as saídas enquanto estas partilharem uma entrada: cada nota seria reproduzida duas vezes.</li>
+   <li>Para escolher a entrada de áudio de um canal, abra esta vista para o canal e defina a respetiva <b>audio input</b> na página <b>Audio</b> (ver abaixo).</li>
+  </ol>
+  <p>Na vista <b>MIDI Input Devices</b> (menu de administração), <b>Áudio &#x2794; MIDI 1</b> e <b>Áudio &#x2794; MIDI 2</b> aparecem na lista juntamente com os dispositivos internos. Faça <b>Bold select</b> num deles ou <b>select</b> e escolha <b>Áudio &#x2794; MIDI controls</b> para abrir esta vista para o respetivo canal, intitulada <b>Áudio &#x2794; MIDI 1</b> ou <b>2</b>: as páginas <b>Audio</b> e <b>MIDI</b> do canal. As restantes opções de cada saída (modo de entrada, captura do sequenciador, renomear, etc.) são iguais às de qualquer dispositivo de entrada MIDI.</p>
+
+  <h2>Página Audio</h2>
+  <p><b>Rode o knob 1</b> para selecionar a <b>audio input</b> do canal: uma das entradas de áudio do zynthian ou <b>none</b> (predefinição); o canal não envia nada.</p>
+  <p>Os knobs 2 a 4 controlam as definições de deteção do canal. Quando ambos os canais usam a mesma entrada de áudio e as mesmas definições de deteção, a entrada é analisada uma vez para ambos.</p>
+  <p><b>Rode o knob 2</b> para ajustar o <b>onset threshold</b> (-80 a 0 dB, predefinição -60 dB). Uma nota começa quando o seu nível ultrapassa este valor. Defina-o acima do nível do ruído de fundo da entrada (zumbido, chiado, ruído do amplificador), mas abaixo do nível das notas mais suaves que toca.</p>
+  <p><b>Rode o knob 3</b> para ajustar o <b>release threshold</b> (-90 a 0 dB, predefinição -66 dB). Uma nota termina quando o seu nível desce abaixo deste valor. O valor está limitado pelo onset threshold. Mantê-lo alguns dB abaixo do onset threshold evita que as notas liguem e desliguem repetidamente enquanto diminuem de volume.</p>
+  <p><b>Rode o knob 4</b> para ajustar o <b>noise filter</b> (0 a 100, predefinição 15). Valores mais altos rejeitam mais notas falsas (ruído, ruídos das cordas, harmónicos interpretados como notas), mas as notas começam um pouco mais tarde. Reduza o valor para obter uma resposta mais rápida com um sinal limpo.</p>
+
+  <h2>Página MIDI</h2>
+  <p><b>Rode o knob 1</b> para selecionar o <b>mode</b> da saída:</p>
+  <ul>
+   <li><b>mono</b>: uma nota de cada vez (melodia, baixo, voz, linhas a solo). Rápido e preciso, de B0 a G6 (30 a 1600 Hz). Uma mudança de nota sem um novo ataque (legato, slide) reproduz a nova nota; tocar novamente a mesma nota volta a acioná-la.</li>
+   <li><b>poly</b>: até 6 notas em simultâneo (acordes), de C2 a C7. A deteção polifónica requer uma análise mais longa, pelo que as notas começam mais tarde (cerca de 0,1 a 0,2 s) e utiliza mais CPU.</li>
+  </ul>
+  <p><b>Rode o knob 2</b> para ativar <b>pitch bend</b> (apenas no modo monofónico). Enquanto uma nota é mantida, a sua altura é acompanhada através de mensagens de pitch bend, para que bends de cordas, vibrato e slides soem como são tocados, em vez de saltarem de nota para nota. Uma mudança súbita de altura, como um hammer-on ou tocar noutra casa, continua a reproduzir uma nova nota. Um bend que ultrapasse o intervalo definido continua numa nova nota. Cada nota começa sem bend. Por predefinição, está ativado para a saída 1 e desativado para a saída 2.</p>
+  <p><b>Rode o knob 3</b> para definir o <b>bend range</b> (1 a 24 semitons, predefinição 2). Tem de corresponder ao intervalo de pitch bend do synth que reproduz as notas; caso contrário, os bends soarão demasiado amplos ou demasiado estreitos.</p>
+
+  <div class="note-block">Nota: O pitch bend aplica-se a todo o canal MIDI, pelo que não é enviado no modo polifónico. Se ambos os canais partilharem uma análise (mesma entrada de áudio e mesmas definições de deteção) e ambas as saídas forem polifónicas, enviarão as mesmas notas.</div>
+
+  <h2>Sugestões</h2>
+  <ul>
+   <li>Toque de forma limpa: cordas abafadas, ressonância simpática e efeitos (distorção, reverb, chorus) produzem notas adicionais. Envie o sinal sem efeitos para o conversor.</li>
+   <li>Se algumas notas não forem detetadas, reduza o onset threshold ou aumente o ganho de entrada. Se forem acionadas notas sem tocar, aumente o onset threshold ou o noise filter.</li>
+   <li>A entrada de áudio de cada canal é analisada separadamente, exceto quando ambos os canais usam a mesma entrada de áudio e as mesmas definições de deteção: nesse caso, uma saída monofónica e uma polifónica consomem CPU como duas deteções, e duas saídas monofónicas consomem o mesmo que uma.</li>
+   <li>No modo polifónico, uma nota duplicada uma oitava acima e sem mais volume do que a nota inferior poderá não ser detetada (parece ser um harmónico da nota inferior).</li>
+  </ul>
+
+ </body>
+</html>

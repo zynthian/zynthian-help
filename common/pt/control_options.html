@@ -1,0 +1,39 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Opções de controlo</h1>
+  <p>O menu de opções de controlo permite configurar um parâmetro de um processador: a forma como é apresentado e controlado por MIDI. Abra-o com uma <b>pressão prolongada</b> no botão do parâmetro numa vista de controlo.</p>
+  <p><b>Rode o botão de seleção</b> para realçar uma opção: a respetiva descrição é apresentada junto à lista. <b>Prima brevemente SELECT</b> para a selecionar e <b>BACK</b> para fechar o menu. As opções apresentadas dependem do tipo de parâmetro.</p>
+
+  <h2>Geral</h2>
+  <ul>
+   <li><b>Chain Controller</b>: Quando selecionado, o parâmetro é adicionado às páginas do chain controller, no início das páginas de controlo do chain. Funciona como uma lista dos parâmetros favoritos do chain.</li>
+   <li><b>Limpar</b> (apenas parâmetros de ficheiro e diretório): Limpa o caminho selecionado.</li>
+  </ul>
+
+  <h2>Touchpad X-Y</h2>
+  <p>Os parâmetros numéricos podem ser controlados em simultâneo com um touchpad, um em cada eixo.</p>
+  <ul>
+   <li><b>Mostrar touchpad</b>: Mostra o touchpad X-Y. Só está disponível quando ambos os eixos têm um parâmetro atribuído.</li>
+   <li><b>Eixo X</b>: Selecione para controlar o parâmetro com o eixo horizontal do touchpad. O parâmetro atualmente atribuído é apresentado após a seta.</li>
+   <li><b>Eixo Y</b>: Selecione para controlar o parâmetro com o eixo vertical do touchpad.</li>
+  </ul>
+
+  <h2>MIDI learn</h2>
+  <ul>
+   <li><b>Automatizar</b>: Quando selecionado, o step sequencer pode gravar e reproduzir a automação do parâmetro.</li>
+   <li><b>Momentary => Latch</b> (apenas parâmetros de alternância): Quando selecionado, cada pressão num botão momentâneo do seu controlador MIDI alterna o parâmetro. Caso contrário, o parâmetro fica ativo enquanto o botão estiver premido.</li>
+   <li><b>Debounce</b> (apenas parâmetros de alternância): Ignora alterações rápidas repetidas (ressaltos) enviadas por alguns botões: só é aplicado o último valor recebido num intervalo de 20 ms.</li>
+   <li><b>Modo absoluto/relativo</b> (apenas parâmetros numéricos com MIDI learn): Mostra como os valores MIDI CC são interpretados. Selecione para alterar o modo: absoluto (knobs e faders), absoluto inverso, um dos modos relativos utilizados por endless encoders ou <a href="midi_cc_relative_learn.html">aprender o modo relativo</a> com base nos movimentos do encoder.</li>
+   <li><b>Intervalo de valores CC</b> (apenas parâmetros numéricos com MIDI learn): Define como os valores MIDI CC (0 a 127) são mapeados para os valores do parâmetro. Consulte a <a href="midi_cc_range.html">vista Intervalo de valores CC</a>.</li>
+   <li><b>Chain learn...</b>: Aprenda um MIDI CC para o parâmetro, associado ao chain: só reage enquanto o chain estiver selecionado. Mova um knob ou fader do seu controlador MIDI para concluir a aprendizagem.</li>
+   <li><b>Global learn...</b>: Aprenda um MIDI CC para o parâmetro, associado globalmente: reage independentemente do chain selecionado.</li>
+   <li><b>Entradas MIDI aprendidas</b>: Selecione os dispositivos de entrada MIDI aos quais o CC associado reage.</li>
+   <li><b>Desaprender [CHx, CCy]</b>: Remove a associação MIDI CC do parâmetro.</li>
+   <li><b>Desaprender todos os controlos</b>: Remove as associações MIDI CC de todos os parâmetros do processador, após confirmação.</li>
+  </ul>
+ </body>
+</html>

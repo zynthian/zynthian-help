@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio Player</h1>
+  <p>Der Audio Player gibt Audiodateien (wav, flac, mp3, ogg, ...) wieder und zeigt die Wellenform der geladenen Datei an. Es gibt einen <b>globalen Audio Player</b>, der über das Menü <b>Play &amp; Record</b> oder mit der Audio-Player-CUIA geöffnet wird. Er gibt Audioaufnahmen wieder und speist die Haupt-chain. Sie können Ihren chains auch <b>Audio-Player-Prozessoren</b> hinzufügen: Sie funktionieren auf dieselbe Weise.</p>
+
+  <h2>Datei laden</h2>
+  <p>Audiodateien werden als Presets und Ordner als Bänke angezeigt:</p>
+  <ul>
+   <li>Öffnen Sie die Dateiliste über die Aktion „Bank &amp; Preset“ wie bei jedem anderen Prozessor (siehe <a href="preset.html">Preset-Ansicht</a>). Die Bänke sind <b>User Audio</b> (Ihre Aufnahmen und hochgeladenen Dateien), <b>User Samples</b>, <b>System Audio</b> und <b>System Samples</b>.</li>
+   <li>Wählen Sie eine Datei aus, um sie zu laden. Ihre Wellenform wird im Player angezeigt.</li>
+   <li>Drücken Sie lange auf eine Mehrkanaldatei (4 Kanäle oder mehr), um die Option <b>Deconvolve</b> aufzurufen. Damit wird aus der Aufnahme eine Impulsantwort (IR) erzeugt.</li>
+  </ul>
+  <p>Sie können Audiodateien über die Webconf auf den zynthian hochladen.</p>
+
+  <h2>Bedienelemente</h2>
+  <p>Die Player-Parameter sind auf Seiten gruppiert. Verwenden Sie die <b>UP- / DOWN-Tasten</b>, um eine Seite auszuwählen, und <b>drehen Sie die Regler</b>, um die Parameter anzupassen:</p>
+  <ul>
+   <li><b>main</b>:
+    <ul>
+     <li><b>record</b>: Startet/stoppt die Aufnahme mit dem Audio Recorder.</li>
+     <li><b>transport</b>: Gibt die Datei wieder oder stoppt die Wiedergabe.</li>
+     <li><b>position</b>: Wiedergabeposition.</li>
+     <li><b>loop</b>: <i>one-shot</i> gibt die Datei einmal wieder; <i>looping</i> wiederholt sie (zwischen den Crop-Markern).</li>
+    </ul>
+   </li>
+   <li><b>edit</b>:
+    <ul>
+     <li><b>crop start</b> / <b>crop end</b>: Gibt nur einen Teil der Datei wieder.</li>
+     <li><b>zoom</b>: Horizontaler Zoom der Wellenform (auch mit dem Mausrad). Die Ansicht folgt dem zuletzt bewegten Marker.</li>
+     <li><b>v-zoom</b>: Vertikaler Zoom der Wellenform.</li>
+    </ul>
+   </li>
+   <li><b>speed</b>:
+    <ul>
+     <li><b>speed</b>: Wiedergabegeschwindigkeit (0.1 bis 4), ohne die Tonhöhe zu ändern.</li>
+     <li><b>semitones</b> / <b>cents</b>: Tonhöhenverschiebung ohne Änderung der Geschwindigkeit.</li>
+     <li><b>varispeed</b>: Ändert Geschwindigkeit und Tonhöhe gleichzeitig, wie bei einem Tonband. Bei negativen Werten wird rückwärts abgespielt. Bei null (Mittelstellung) ist die Funktion deaktiviert: normale Wiedergabe.</li>
+    </ul>
+   </li>
+   <li><b>audio</b>:
+    <ul>
+     <li><b>left track</b> / <b>right track</b>: Legt fest, welcher Kanal der Datei den jeweiligen Ausgang speist. <i>mixdown</i> mischt alle Kanäle.</li>
+     <li><b>gain</b>: Wiedergabepegel.</li>
+     <li><b>info</b>: Legt fest, welche Information im Player angezeigt wird: Dauer, Position, verbleibende Zeit, Sample-Rate oder CODEC.</li>
+    </ul>
+   </li>
+   <li><b>cue markers</b>:
+    <ul>
+     <li><b>cue</b>: Wählt einen Cue-Marker aus. Die Wiedergabe springt zu dieser Position.</li>
+     <li><b>cue pos</b>: Verschiebt den ausgewählten Cue-Marker.</li>
+     <li><b>del/add</b>: Drehen Sie nach rechts, um an der Wiedergabeposition einen Cue-Marker hinzuzufügen, oder nach links, um den ausgewählten Marker zu löschen.</li>
+     <li><b>offset</b>: Verschiebt die gezoomte Wellenform.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>Cue-Marker werden für jede Datei gespeichert. Parameter lassen sich wie in der <a href="chain_control.html">chain control view</a> per MIDI lernen. Verwenden Sie die Transporttasten (PLAY, STOP, REC), um den Player und den Audio Recorder zu steuern.</p>
+
+  <div class="note-block">Hinweis: Der globale Audio Player speist über seinen Aux-Mix-Feed die Haupt-chain, der mit dem Metronom geteilt wird. Wenn keine Datei geladen ist, sind nur die Bedienelemente für Aufnahme und Gain verfügbar.</div>
+ </body>
+</html>

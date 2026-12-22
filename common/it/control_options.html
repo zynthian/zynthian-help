@@ -1,0 +1,39 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Opzioni di controllo</h1>
+  <p>Il menu delle opzioni di controllo configura un parametro di un processore: come viene visualizzato e controllato tramite MIDI. Per aprirlo, eseguire una <b>pressione prolungata</b> sulla manopola del parametro in una vista di controllo.</p>
+  <p><b>Ruotare la manopola di selezione</b> per evidenziare un'opzione: la relativa descrizione viene mostrata accanto all'elenco. <b>Premere brevemente SELECT</b> per selezionarla e <b>BACK</b> per chiudere il menu. Le opzioni visualizzate dipendono dal tipo di parametro.</p>
+
+  <h2>Generale</h2>
+  <ul>
+   <li><b>Chain Controller</b>: Se selezionato, il parametro viene aggiunto alle pagine del chain controller, all'inizio delle pagine di controllo del chain. Funziona come un elenco dei parametri preferiti del chain.</li>
+   <li><b>Cancella</b> (solo per i parametri di file e directory): Cancella il percorso selezionato.</li>
+  </ul>
+
+  <h2>Touchpad X-Y</h2>
+  <p>I parametri numerici possono essere controllati insieme tramite un touchpad, uno su ciascun asse.</p>
+  <ul>
+   <li><b>Mostra touchpad</b>: Mostra il touchpad X-Y. Disponibile solo quando a entrambi gli assi è assegnato un parametro.</li>
+   <li><b>Asse X</b>: Selezionare per controllare il parametro con l'asse orizzontale del touchpad. Il parametro attualmente assegnato è indicato dopo la freccia.</li>
+   <li><b>Asse Y</b>: Selezionare per controllare il parametro con l'asse verticale del touchpad.</li>
+  </ul>
+
+  <h2>MIDI learn</h2>
+  <ul>
+   <li><b>Automatizza</b>: Se selezionato, lo step sequencer può registrare e riprodurre l'automazione del parametro.</li>
+   <li><b>Momentaneo => Alterna</b> (solo per i parametri toggle): Se selezionato, ogni pressione di un pulsante momentaneo sul controller MIDI alterna lo stato del parametro. In caso contrario, il parametro è attivo solo mentre si tiene premuto il pulsante.</li>
+   <li><b>Debounce</b> (solo per i parametri toggle): Ignora le variazioni ripetute rapide (rimbalzi) inviate da alcuni pulsanti: viene applicato solo l'ultimo valore ricevuto nell'arco di 20 ms.</li>
+   <li><b>Modalità assoluta / relativa</b> (solo per i parametri numerici appresi): Mostra come vengono interpretati i valori MIDI CC. Selezionare questa opzione per cambiare modalità: assoluta (manopole e fader), assoluta inversa, una delle modalità relative usate dagli encoder endless oppure <a href="midi_cc_relative_learn.html">apprendere la modalità relativa</a> dai movimenti dell'encoder.</li>
+   <li><b>Intervallo valori CC</b> (solo per i parametri numerici appresi): Imposta la modalità di mappatura dei valori MIDI CC (da 0 a 127) sui valori del parametro. Consultare la <a href="midi_cc_range.html">vista Intervallo valori CC</a>.</li>
+   <li><b>Apprendimento chain...</b>: Apprende un MIDI CC per il parametro, associato al chain: reagisce solo quando il chain è selezionato. Muovere una manopola o un fader sul controller MIDI per completare l'apprendimento.</li>
+   <li><b>Apprendimento globale...</b>: Apprende un MIDI CC per il parametro, associato globalmente: reagisce indipendentemente dal chain selezionato.</li>
+   <li><b>Ingressi MIDI appresi</b>: Selezionare i dispositivi di ingresso MIDI ai cui CC associati il parametro reagisce.</li>
+   <li><b>Rimuovi apprendimento [CHx, CCy]</b>: Rimuove l'associazione MIDI CC del parametro.</li>
+   <li><b>Rimuovi apprendimento da tutti i controlli</b>: Rimuove le associazioni MIDI CC da tutti i parametri del processore, previa conferma.</li>
+  </ul>
+ </body>
+</html>

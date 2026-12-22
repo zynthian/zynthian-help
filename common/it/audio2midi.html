@@ -1,0 +1,51 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audio &#x2794; MIDI View</h1>
+  <p>Il convertitore audio-MIDI ascolta gli ingressi audio e riproduce le note rilevate sotto forma di note MIDI, così è possibile usare una chitarra, un basso, la voce o qualsiasi altro strumento per suonare i synth di zynthian. Invia messaggi note on / note off con una velocity che segue il volume di ogni nota suonata e, facoltativamente, messaggi di pitch bend, sul canale MIDI 1.</p>
+  <p>Dispone di 2 canali, ciascuno con un ingresso audio e un'uscita MIDI: <b>Audio &#x2794; MIDI 1</b> e <b>Audio &#x2794; MIDI 2</b>. Ogni canale ha le proprie impostazioni di rilevamento e la propria modalità di uscita, ad esempio l'uscita 1 con pitch bend per un lead synth e l'uscita 2 senza pitch bend per un piano elettrico. Le uscite sono dispositivi di ingresso MIDI, come una tastiera USB.</p>
+  <ul>
+   <li><b>Entrambi i canali sullo stesso ingresso audio</b> (ad es. una chitarra): ogni chain può scegliere come essere suonata collegandosi all'uscita 1 o all'uscita 2. Con le stesse impostazioni di rilevamento, l'ingresso viene analizzato una sola volta per entrambi i canali.</li>
+   <li><b>Ogni canale sul proprio ingresso audio</b> (ad es. una chitarra e un basso): sono 2 canali indipendenti.</li>
+   <li>Un canale il cui ingresso audio è impostato su <b>none</b> non invia nulla.</li>
+  </ul>
+  <div class="note-block">Nota: per impostazione predefinita non è collegato nulla (finché non si collega un'uscita a una chain, vedere sotto) e non è necessario attivare nulla: il convertitore funziona non appena vengono collegati un ingresso audio e un'uscita MIDI e analizza solo ciò che è collegato. Un'uscita usa CPU solo quando è collegata a una chain e riceve un ingresso audio. 2 uscite monofoniche sullo stesso ingresso audio con le stesse impostazioni di rilevamento richiedono la stessa CPU di una sola.</div>
+
+  <h2>Collegamento</h2>
+  <ol>
+   <li>Nella vista <b>MIDI Input</b> di ciascuna chain, selezionare <b>Audio &#x2794; MIDI 1</b> o <b>Audio &#x2794; MIDI 2</b> per collegare la chain a quell'uscita. Se il canale dell'uscita non ha ancora un ingresso audio, viene selezionato l'ingresso audio 1, così l'uscita funziona subito. Non collegare una chain a entrambe le uscite mentre condividono un ingresso: ogni nota verrebbe riprodotta due volte.</li>
+   <li>Per scegliere l'ingresso audio di un canale, aprire questa vista per il canale e impostare il relativo <b>ingresso audio</b> nella pagina <b>Audio</b> (vedere sotto).</li>
+  </ol>
+  <p>Nella vista <b>MIDI Input Devices</b> (menu di amministrazione), <b>Audio &#x2794; MIDI 1</b> e <b>Audio &#x2794; MIDI 2</b> sono elencati insieme ai dispositivi interni. Usare <b>Bold select</b> su uno dei due oppure selezionarlo e scegliere <b>Audio &#x2794; MIDI controls</b> per aprire questa vista per il relativo canale, intitolata <b>Audio &#x2794; MIDI 1</b> o <b>2</b>: le pagine <b>Audio</b> e <b>MIDI</b> del canale. Le altre opzioni di ciascuna uscita (modalità di ingresso, acquisizione del sequencer, rinomina ecc.) sono le stesse di qualsiasi dispositivo di ingresso MIDI.</p>
+
+  <h2>Pagina Audio</h2>
+  <p><b>Ruotare la manopola 1</b> per selezionare l'<b>ingresso audio</b> del canale: uno degli ingressi audio di zynthian oppure <b>none</b> (predefinito), che non invia nulla.</p>
+  <p>Le manopole da 2 a 4 controllano le impostazioni di rilevamento del canale. Se entrambi i canali usano lo stesso ingresso audio e le stesse impostazioni di rilevamento, l'ingresso viene analizzato una sola volta per entrambi.</p>
+  <p><b>Ruotare la manopola 2</b> per regolare la <b>soglia di attacco</b> (da -80 a 0 dB, predefinita -60 dB). Una nota inizia quando il suo livello supera questa soglia. Impostarla al di sopra del livello del rumore di fondo dell'ingresso (ronzio, fruscio, rumore dell'amplificatore), ma al di sotto del livello delle note più leggere che si suonano.</p>
+  <p><b>Ruotare la manopola 3</b> per regolare la <b>soglia di rilascio</b> (da -90 a 0 dB, predefinita -66 dB). Una nota termina quando il suo livello scende al di sotto di questa soglia. Il valore è limitato dalla soglia di attacco. Mantenerla alcuni dB al di sotto della soglia di attacco evita che le note si attivino e disattivino mentre sfumano.</p>
+  <p><b>Ruotare la manopola 4</b> per regolare il <b>filtro del rumore</b> (da 0 a 100, predefinito 15). Valori più alti respingono un maggior numero di note false (rumore, stridii delle corde, armoniche interpretate come note), ma le note iniziano un po' più tardi. Ridurre il valore per ottenere una risposta più rapida con un segnale pulito.</p>
+
+  <h2>Pagina MIDI</h2>
+  <p><b>Ruotare la manopola 1</b> per selezionare la <b>modalità</b> dell'uscita:</p>
+  <ul>
+   <li><b>mono</b>: una nota alla volta (melodia, basso, voce, linee soliste). Rapida e precisa, da B0 a G6 (da 30 a 1600 Hz). Se una nota cambia senza un nuovo attacco (legato, slide), viene riprodotta la nuova nota; pizzicando di nuovo la stessa nota, questa viene riattivata.</li>
+   <li><b>poly</b>: fino a 6 note contemporaneamente (accordi), da C2 a C7. Il rilevamento polifonico richiede un'analisi più lunga, perciò le note iniziano più tardi (circa 0,1-0,2 s) e usa più CPU.</li>
+  </ul>
+  <p><b>Ruotare la manopola 2</b> per attivare il <b>pitch bend</b> (solo in modalità monofonica). Mentre una nota è tenuta, la sua altezza viene seguita tramite messaggi di pitch bend, così i bending delle corde, il vibrato e gli slide suonano come eseguiti invece di passare da una nota all'altra. Un cambio improvviso di altezza, come un hammer-on o il passaggio a un altro tasto, riproduce comunque una nuova nota. Un bending che supera l'intervallo impostato prosegue con una nuova nota. Ogni nota inizia senza bend. Per impostazione predefinita è attivo per l'uscita 1 e disattivato per l'uscita 2.</p>
+  <p><b>Ruotare la manopola 3</b> per impostare l'<b>intervallo di bend</b> (da 1 a 24 semitoni, predefinito 2). Deve corrispondere all'intervallo di pitch bend del synth che riproduce le note, altrimenti i bending risulteranno troppo ampi o troppo limitati.</p>
+
+  <div class="note-block">Nota: il pitch bend si applica all'intero canale MIDI, quindi non viene inviato in modalità polifonica. Se entrambi i canali condividono la stessa analisi (stesso ingresso audio e stesse impostazioni di rilevamento) e le uscite sono entrambe polifoniche, inviano le stesse note.</div>
+
+  <h2>Suggerimenti</h2>
+  <ul>
+   <li>Suonare in modo pulito: corde smorzate, risonanza simpatetica ed effetti (distorsione, riverbero, chorus) producono note aggiuntive. Inviare al convertitore il segnale non processato.</li>
+   <li>Se alcune note non vengono rilevate, abbassare la soglia di attacco o aumentare il gain di ingresso. Se vengono attivate note senza suonare, aumentare la soglia di attacco o il filtro del rumore.</li>
+   <li>L'ingresso audio di ciascun canale viene analizzato separatamente, a meno che entrambi i canali non usino lo stesso ingresso audio con le stesse impostazioni di rilevamento: in tal caso, un'uscita monofonica e una polifonica richiedono la CPU necessaria per entrambi i rilevamenti, mentre due uscite monofoniche richiedono la stessa CPU di una sola.</li>
+   <li>In modalità polifonica, una nota raddoppiata un'ottava sopra e non più forte di quella inferiore potrebbe non essere rilevata (viene interpretata come un'armonica della nota inferiore).</li>
+  </ul>
+
+ </body>
+</html>

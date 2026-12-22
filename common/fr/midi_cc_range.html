@@ -1,0 +1,20 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Vue de la plage de valeurs CC</h1>
+  <p>La vue de la plage de valeurs CC définit la façon dont les valeurs d’un MIDI CC (de 0 à 127) sont mappées sur un paramètre associé par MIDI-learn. Ouvrez cette vue à partir des options du paramètre (<b>appuyez longuement</b> sur le bouton du paramètre dans une vue de contrôle), en sélectionnant <b>CC Value Range</b>. Elle est disponible uniquement pour les paramètres numériques.</p>
+
+  <p>Le graphique affiche la valeur du paramètre (axe vertical) pour chaque valeur CC (axe horizontal). Deux contrôleurs définissent la plage :</p>
+  <ul>
+   <li><b>Value at Min</b> : valeur du paramètre lorsque le CC est à 0.</li>
+   <li><b>Value at Max</b> : valeur du paramètre lorsque le CC est à 127.</li>
+  </ul>
+  <p><b>Tournez le bouton</b> situé à côté de chaque contrôleur pour régler sa valeur. Les modifications sont appliquées immédiatement. La plage limite l’amplitude de déplacement du paramètre par votre contrôleur MIDI, par exemple pour maintenir la fréquence de coupure d’un filtre dans une plage musicale. Réglez <b>Value at Min</b> à une valeur supérieure à <b>Value at Max</b> pour inverser le sens de contrôle.</p>
+  <p><b>Appuyez brièvement sur SELECT</b> ou <b>BACK</b> pour quitter.</p>
+
+  <div class="note-block">Remarque : la plage est enregistrée avec le paramètre dans le snapshot.</div>
+ </body>
+</html>

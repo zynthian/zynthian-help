@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Lecteur audio</h1>
+  <p>Le lecteur audio lit des fichiers audio (wav, flac, mp3, ogg, ...) et affiche la forme d’onde du fichier chargé. Il existe un <b>lecteur audio global</b>, accessible depuis le menu <b>Play &amp; Record</b> ou à l’aide du CUIA du lecteur audio, qui lit les enregistrements audio et alimente la chain principale. Vous pouvez également ajouter des <b>processeurs de lecteur audio</b> à vos chains : ils fonctionnent de la même manière.</p>
+
+  <h2>Chargement d’un fichier</h2>
+  <p>Les fichiers audio apparaissent sous forme de presets, et les dossiers sous forme de banques :</p>
+  <ul>
+   <li>Ouvrez la liste des fichiers à l’aide de l’action banque &amp; preset, comme pour n’importe quel processeur (voir la <a href="preset.html">vue des presets</a>). Les banques sont <b>User Audio</b> (vos enregistrements et les fichiers importés), <b>User Samples</b>, <b>System Audio</b> et <b>System Samples</b>.</li>
+   <li>Sélectionnez un fichier pour le charger. Sa forme d’onde s’affiche dans le lecteur.</li>
+   <li>Effectuez un appui long sur un fichier multicanal (4 canaux ou plus) pour afficher l’option <b>Deconvolve</b>, qui génère une réponse impulsionnelle (IR) à partir de l’enregistrement.</li>
+  </ul>
+  <p>Vous pouvez importer des fichiers audio sur le zynthian à l’aide de webconf.</p>
+
+  <h2>Commandes</h2>
+  <p>Les paramètres du lecteur sont regroupés dans des pages. Utilisez les <b>boutons UP / DOWN</b> pour sélectionner une page et <b>tournez les encodeurs</b> pour régler les paramètres :</p>
+  <ul>
+   <li><b>main</b> :
+    <ul>
+     <li><b>record</b> : Démarrer/arrêter l’enregistrement avec l’enregistreur audio.</li>
+     <li><b>transport</b> : Lire ou arrêter le fichier.</li>
+     <li><b>position</b> : Position de lecture.</li>
+     <li><b>loop</b> : <i>one-shot</i> lit le fichier une seule fois ; <i>looping</i> le répète (entre les marqueurs de découpe).</li>
+    </ul>
+   </li>
+   <li><b>edit</b> :
+    <ul>
+     <li><b>crop start</b> / <b>crop end</b> : Lire uniquement une partie du fichier.</li>
+     <li><b>zoom</b> : Zoom horizontal de la forme d’onde (également avec la molette de la souris). L’affichage suit le dernier marqueur déplacé.</li>
+     <li><b>v-zoom</b> : Zoom vertical de la forme d’onde.</li>
+    </ul>
+   </li>
+   <li><b>speed</b> :
+    <ul>
+     <li><b>speed</b> : Vitesse de lecture (de 0,1 à 4), sans modification de la hauteur tonale.</li>
+     <li><b>semitones</b> / <b>cents</b> : Transposition, sans modification de la vitesse.</li>
+     <li><b>varispeed</b> : Modifie simultanément la vitesse et la hauteur tonale, comme sur une bande magnétique. Les valeurs négatives entraînent une lecture à l’envers. La valeur zéro (au centre) désactive cette fonction : lecture normale.</li>
+    </ul>
+   </li>
+   <li><b>audio</b> :
+    <ul>
+     <li><b>left track</b> / <b>right track</b> : Choisir le canal du fichier qui alimente chaque sortie. <i>mixdown</i> mélange tous les canaux.</li>
+     <li><b>gain</b> : Niveau de lecture.</li>
+     <li><b>info</b> : Choisir les informations affichées dans le lecteur : durée, position, temps restant, fréquence d’échantillonnage ou CODEC.</li>
+    </ul>
+   </li>
+   <li><b>cue markers</b> :
+    <ul>
+     <li><b>cue</b> : Sélectionner un marqueur de repère. La lecture reprend à cet emplacement.</li>
+     <li><b>cue pos</b> : Déplacer le marqueur de repère sélectionné.</li>
+     <li><b>del/add</b> : Tourner vers la droite pour ajouter un marqueur de repère à la position de lecture ; tourner vers la gauche pour supprimer le marqueur sélectionné.</li>
+     <li><b>offset</b> : Faire défiler la forme d’onde zoomée.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>Les marqueurs de repère sont enregistrés pour chaque fichier. Les paramètres peuvent être assignés en MIDI, comme dans la <a href="chain_control.html">vue de contrôle de chain</a>. Utilisez les boutons de transport (PLAY, STOP, REC) pour contrôler le lecteur et l’enregistreur audio.</p>
+
+  <div class="note-block">Remarque : Le lecteur audio global alimente la chain principale via son mixage auxiliaire, partagé avec le métronome. Lorsqu’aucun fichier n’est chargé, seules les commandes d’enregistrement et de gain sont disponibles.</div>
+ </body>
+</html>

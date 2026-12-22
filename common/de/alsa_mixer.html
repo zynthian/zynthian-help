@@ -1,0 +1,27 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Audiopegel-Ansicht</h1>
+  <p>In der Audiopegel-Ansicht können Sie auf den Hardware-Mixer der Soundkarte (ALSA-Mixer) zugreifen: Eingangsverstärkungen, Ausgangslautstärken, Schalter und weitere Einstellungen, die von der Audio-Schnittstelle bereitgestellt werden. Die verfügbaren Parameter hängen von der Soundkarte ab. Wenn der Kopfhörerverstärker des zynthian oder der Kopfhörerausgang des Raspberry Pi aktiviert ist, wird auch dessen Lautstärke angezeigt.</p>
+
+  <p>Sie können die Audiopegel-Ansicht öffnen:</p>
+  <ul>
+   <li>Über das <b>Hauptmenü</b> mit der Schaltfläche <b>Audiopegel</b>, sofern sie in Ihrem Display-Layout angezeigt wird.</li>
+   <li>In der Ansicht <b>Audioeingang</b> einer chain durch <b>kräftiges Drücken</b> eines physischen Eingangs. Es werden nur die Parameter dieses Eingangs angezeigt.</li>
+   <li>In der Ansicht <b>Audioausgang</b> einer chain durch <b>kräftiges Drücken</b> eines physischen Ausgangs. Es werden nur die Parameter dieses Ausgangs angezeigt.</li>
+  </ul>
+
+  <p>Die Parameter sind wie in der <a href="chain_control.html">chain-Steuerungsansicht</a> auf mehrere Seiten mit bis zu 4 Parametern pro Seite verteilt:</p>
+  <ul>
+   <li><b>Drehen Sie die Regler</b>, um die auf der Seite angezeigten Parameter anzupassen.</li>
+   <li>Wählen Sie mit den <b>UP- / DOWN-Tasten</b> eine Seite aus.</li>
+   <li><b>Drücken Sie kurz auf einen Regler</b>, um MIDI-learn für den zugehörigen Parameter zu aktivieren, und <b>drücken Sie kräftig darauf</b>, um die Parameteroptionen aufzurufen. Weitere Informationen finden Sie in der <a href="chain_control.html">chain-Steuerungsansicht</a>.</li>
+   <li><b>Drücken Sie kurz auf BACK</b>, um die Ansicht zu verlassen.</li>
+  </ul>
+
+  <p>Einige Soundkarten bieten <b>Stereo</b>-Schalter: Ist ein Kanalpaar auf Stereo eingestellt, wird beim Anpassen des Pegels eines Kanals auch der Pegel des anderen Kanals angepasst.</p>
+ </body>
+</html>

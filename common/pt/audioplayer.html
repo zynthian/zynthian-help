@@ -1,0 +1,64 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Reprodutor de áudio</h1>
+  <p>O reprodutor de áudio reproduz ficheiros de áudio (wav, flac, mp3, ogg, ...) e apresenta a forma de onda do ficheiro carregado. Existe um <b>reprodutor de áudio global</b>, que pode abrir no menu <b>Play &amp; Record</b> ou através do CUIA do reprodutor de áudio. Este reproduz as gravações de áudio e encaminha o sinal para a chain principal. Também pode adicionar <b>processadores de reprodutor de áudio</b> às suas chains: funcionam da mesma forma.</p>
+
+  <h2>Carregar um ficheiro</h2>
+  <p>Os ficheiros de áudio são apresentados como presets e as pastas como banks:</p>
+  <ul>
+   <li>Abra a lista de ficheiros através da ação bank &amp; preset, como faria com qualquer processador (consulte a <a href="preset.html">vista de presets</a>). Os banks são <b>User Audio</b> (as suas gravações e os ficheiros carregados), <b>User Samples</b>, <b>System Audio</b> e <b>System Samples</b>.</li>
+   <li>Selecione um ficheiro para o carregar. A respetiva forma de onda é apresentada no reprodutor.</li>
+   <li>Prima com força um ficheiro multicanal (4 ou mais canais) para aceder à opção <b>Deconvolve</b>, que gera uma resposta impulsional (IR) a partir da gravação.</li>
+  </ul>
+  <p>Pode carregar ficheiros de áudio para o zynthian através do webconf.</p>
+
+  <h2>Controlos</h2>
+  <p>Os parâmetros do reprodutor estão agrupados em páginas. Utilize os <b>botões UP / DOWN</b> para selecionar uma página e <b>rode os controlos</b> para ajustar os parâmetros:</p>
+  <ul>
+   <li><b>principal</b>:
+    <ul>
+     <li><b>gravar</b>: Iniciar/parar a gravação no gravador de áudio.</li>
+     <li><b>transporte</b>: Reproduzir ou parar o ficheiro.</li>
+     <li><b>posição</b>: Posição de reprodução.</li>
+     <li><b>loop</b>: <i>one-shot</i> reproduz o ficheiro uma vez; <i>looping</i> repete-o (entre os marcadores de recorte).</li>
+    </ul>
+   </li>
+   <li><b>edição</b>:
+    <ul>
+     <li><b>início do recorte</b> / <b>fim do recorte</b>: Reproduzir apenas uma parte do ficheiro.</li>
+     <li><b>zoom</b>: Zoom horizontal da forma de onda (também com a roda do rato). A vista acompanha o último marcador movido.</li>
+     <li><b>v-zoom</b>: Zoom vertical da forma de onda.</li>
+    </ul>
+   </li>
+   <li><b>velocidade</b>:
+    <ul>
+     <li><b>velocidade</b>: Velocidade de reprodução (0,1 a 4), sem alterar a altura tonal.</li>
+     <li><b>semitons</b> / <b>cents</b>: Transposição da altura tonal, sem alterar a velocidade.</li>
+     <li><b>varispeed</b>: Altera a velocidade e a altura tonal em simultâneo, como uma cassete. Os valores negativos reproduzem o áudio ao contrário. O valor zero (posição central) desativa esta função e retoma a reprodução normal.</li>
+    </ul>
+   </li>
+   <li><b>áudio</b>:
+    <ul>
+     <li><b>canal esquerdo</b> / <b>canal direito</b>: Escolha o canal do ficheiro encaminhado para cada saída. <i>mixdown</i> mistura todos os canais.</li>
+     <li><b>ganho</b>: Nível de reprodução.</li>
+     <li><b>informação</b>: Escolha a informação apresentada no reprodutor: duração, posição, tempo restante, frequência de amostragem ou CODEC.</li>
+    </ul>
+   </li>
+   <li><b>marcadores cue</b>:
+    <ul>
+     <li><b>cue</b>: Selecionar um marcador cue. A reprodução salta para esse marcador.</li>
+     <li><b>posição cue</b>: Mover o marcador cue selecionado.</li>
+     <li><b>del/add</b>: Rode para a direita para adicionar um marcador cue na posição de reprodução; rode para a esquerda para eliminar o marcador selecionado.</li>
+     <li><b>deslocamento</b>: Deslocar a forma de onda ampliada.</li>
+    </ul>
+   </li>
+  </ul>
+  <p>Os marcadores cue são guardados para cada ficheiro. Os parâmetros podem ser atribuídos por MIDI-learn, tal como na <a href="chain_control.html">vista de controlo da chain</a>. Utilize os botões de transporte (PLAY, STOP, REC) para controlar o reprodutor e o gravador de áudio.</p>
+
+  <div class="note-block">Nota: O reprodutor de áudio global encaminha o sinal para a chain principal através da sua entrada de mistura auxiliar, partilhada com o metrónomo. Quando não está carregado nenhum ficheiro, só estão disponíveis os controlos de gravação e ganho.</div>
+ </body>
+</html>

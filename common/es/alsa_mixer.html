@@ -1,0 +1,27 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Vista de niveles de audio</h1>
+  <p>La vista de niveles de audio permite acceder al mezclador de hardware de la tarjeta de sonido (mezclador ALSA): ganancias de entrada, volúmenes de salida, interruptores y otros ajustes proporcionados por la interfaz de audio. Los parámetros disponibles dependen de la tarjeta de sonido. Si están habilitados el amplificador de auriculares del zynthian o la salida de auriculares de la Raspberry Pi, también se muestra su volumen.</p>
+
+  <p>Puede abrir la vista de niveles de audio:</p>
+  <ul>
+   <li>Desde el <b>menú principal</b>, con el botón <b>Audio Levels</b>, si aparece en la disposición de pantalla.</li>
+   <li>Desde la vista <b>Audio Input</b> de una chain, con una <b>pulsación larga</b> sobre una entrada física. Solo se muestran los parámetros de esa entrada.</li>
+   <li>Desde la vista <b>Audio Output</b> de una chain, con una <b>pulsación larga</b> sobre una salida física. Solo se muestran los parámetros de esa salida.</li>
+  </ul>
+
+  <p>Los parámetros se agrupan en páginas con un máximo de 4 parámetros por página, como en la <a href="chain_control.html">vista de control de chain</a>:</p>
+  <ul>
+   <li><b>Gire los mandos</b> para ajustar los parámetros que se muestran en la página.</li>
+   <li>Use los <b>botones UP / DOWN</b> para seleccionar una página.</li>
+   <li><b>Pulse brevemente un mando</b> para realizar el MIDI-learn de su parámetro y <b>manténgalo pulsado</b> para acceder a las opciones del parámetro. Consulte la <a href="chain_control.html">vista de control de chain</a> para obtener más información.</li>
+   <li><b>Pulse brevemente BACK</b> para salir.</li>
+  </ul>
+
+  <p>Algunas tarjetas de sonido ofrecen interruptores <b>Stereo</b>: cuando un par de canales está configurado en estéreo, al ajustar el nivel de uno de los canales también se ajusta el del otro.</p>
+ </body>
+</html>

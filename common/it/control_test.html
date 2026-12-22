@@ -1,0 +1,21 @@
+<html>
+ <head>
+  <link rel="stylesheet" href="../style.css">
+ </head>
+
+ <body class="help_ui">
+  <h1>Test dei controlli</h1>
+  <p>Il test dei controlli verifica i pulsanti, le manopole e i LED della scheda di controllo zynthian, ad esempio dopo aver assemblato un kit. Viene eseguito al posto della normale UI quando il test dei controlli è abilitato nella configurazione (ZYNTHIAN_UI_CONTROL_TEST_ENABLED) e la scheda di controllo viene rilevata.</p>
+
+  <h2>Pulsanti</h2>
+  <p>Sullo schermo viene mostrato il nome del pulsante da testare e il relativo LED, se presente, si illumina di bianco. <b>Premere il pulsante 3 volte</b> per passare al successivo. Se si preme un pulsante diverso, viene visualizzato "PULSANTE ERRATO" con il relativo numero. Dopo aver testato tutti i pulsanti, viene visualizzato "TEST PULSANTI OK!".</p>
+
+  <h2>Manopole</h2>
+  <p><b>Ruotare ogni manopola</b>: il relativo controller sullo schermo (CTRL#0 to CTRL#3) deve seguire il movimento in entrambe le direzioni.</p>
+
+  <h2>LED</h2>
+  <p>Al termine del test dei pulsanti, <b>premere un pulsante qualsiasi</b> per illuminare tutti i LED prima di rosso, poi di verde e infine di blu. Verificare che ogni LED mostri ciascun colore. Premere un'ultima volta per uscire dallo strumento di test.</p>
+
+  <div class="note-block">Nota: durante il test, tutti i pulsanti vengono utilizzati dallo strumento di test, quindi questa pagina non può essere aperta con il pulsante di aiuto.</div>
+ </body>
+</html>
